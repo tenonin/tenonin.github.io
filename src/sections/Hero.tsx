@@ -13,6 +13,7 @@ export default function Hero() {
         <p className="role">{t(ui.role)}</p>
         <div>
           <p className="question">{t(ui.question)}</p>
+          <p className="now">{t(ui.now)}</p>
           <p className="links"><a href="#tese">{t(ui.thesis)}</a>{contact.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}<a href={'mailto:' + contact.email}>E-mail</a></p>
         </div>
       </section>

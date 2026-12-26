@@ -22,8 +22,6 @@ export default function OutputViewer() {
   return (
     <figure className="viewer">
       <h4>{t(viewer.title)}</h4>
-      <p>{t(viewer.help)}</p>
-      <Choice label={t(viewer.dataset)} value={id} options={outputs.datasets} onChange={choose} />
       <div className="viewer-body">
         {models.map((model, side) => (
           <div className="side" key={side}>
@@ -33,8 +31,10 @@ export default function OutputViewer() {
             <div className="zoom"><img key={id + model} loading="lazy" src={outputFile(id, model)} width={width} height={height} alt={`${name}, ${t(outputs.models.find(m => m.id === model)!.name)}`}
               style={{ width: `${width / box.size * 100}%`, transform: `translate(${-box.x / width * 100}%, ${-box.y / height * 100}%)` }} /></div>
           </div>))}
-        <div className="map">
-          <FrameBox src={outputFile(id, 'mapa')} alt={name} width={width} height={height} box={box} onBox={setBox} />
+        <FrameBox src={outputFile(id, 'mapa')} alt={name} width={width} height={height} box={box} onBox={setBox} />
+        <div className="controls">
+          <p>{t(viewer.help)}</p>
+          <Choice label={t(viewer.dataset)} value={id} options={outputs.datasets} onChange={choose} />
           <Slider label={t(bench.size)} value={box.size} text={`${box.size} px`} min={160} max={800} step={40} onChange={v => setBox(resizeBox(box, v, width, height))} />
         </div>
       </div>

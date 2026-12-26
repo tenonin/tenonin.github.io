@@ -3,6 +3,8 @@ import type { Text } from '../i18n/languages'
 export const ui = {
   nav: { tese: ['Pesquisa', 'Research', '研究'], proj: ['Projetos', 'Projects', 'プロジェクト'], exp: ['Experiência', 'Experience', '職歴'], contato: ['Contato', 'Contact', '連絡先'] } as Record<string, Text>,
   role: ['Engenheiro de visão computacional e machine learning', 'Computer vision and machine learning engineer', 'コンピュータビジョン・機械学習エンジニア'] as Text,
+  description: ['Portfólio de Lucas Andrade Tenório: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.', 'Portfolio of Lucas Andrade Tenório: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.', 'Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。'] as Text,
+  now: ['Hoje: monitoramento de motoristas no CESAR. Antes: IA para documentos na DI2WIN.', 'Now: driver monitoring at CESAR. Before: document AI at DI2WIN.', '現在：CESARでドライバーモニタリング。以前：DI2WINで文書AI。'] as Text,
   question: ['Pesquiso como treinar super-resolução para jogos quando os dados e as redes da indústria são segredo.', 'I research how to train super-resolution for games when the industry keeps its data and networks secret.', 'ゲーム業界がデータもネットワークも公開しない中で、超解像モデルをどう学習させるかを研究しています。'] as Text,
   thesis: ['Dissertação', 'Dissertation', '修士論文'] as Text,
   figure: ['Figura', 'Figure', '図'] as Text,

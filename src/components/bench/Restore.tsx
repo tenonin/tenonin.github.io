@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { bench, frameSize, type Frame, type Method } from '../../content/bench'
 import { useLanguage } from '../../i18n/LanguageProvider'
 import { crop, resizeBox } from '../../vision/image'
@@ -31,6 +31,14 @@ export default function Restore({ frame }: { frame: Frame }) {
   const format = (v: number) => Number.isFinite(v) ? v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' dB' : '∞'
   const name = t(bench.methods[method])
 
+  // Leitor de tela: anuncia o resultado só quando a área para de se mover.
+  const summary = result ? `${name}, ${t(bench.psnr)}: ${format(result.scores[methods.indexOf(method)])}` : ''
+  const [announced, setAnnounced] = useState('')
+  useEffect(() => {
+    const timer = setTimeout(() => setAnnounced(summary), 600)
+    return () => clearTimeout(timer)
+  }, [summary])
+
   return (
     <div className="bench-body">
       <div>
@@ -48,6 +56,7 @@ export default function Restore({ frame }: { frame: Frame }) {
             <label key={m}><input type="radio" name="method" checked={m === method} onChange={() => setMethod(m)} />
               <span>{t(bench.methods[m])}</span><b>{result ? format(result.scores[i]) : '–'}</b></label>))}
         </fieldset>
+        <p className="sr" role="status">{announced}</p>
       </div>
     </div>
   )

@@ -1,11 +1,11 @@
 import type { Text } from '../i18n/languages'
 import type { Box } from '../vision/image'
 
-export type Frame = { id: string; name: string; src: string; restore: Box; detect: Box }
-/** Quadros do dataset SRGame (TCC), recortados em 1360 por 765 pixels. */
+export type Frame = { id: string; name: string; src: string; restore: Box; detect?: Box }
+/** Quadros do dataset SRGame (TCC), recortados em 1360 por 765 pixels. Só os que têm algo que se repete servem para detectar. */
 export const frameSize = { width: 1360, height: 765 }
 export const frames: Frame[] = [
-  { id: 'skyrim', name: 'Skyrim', src: 'figures/skyrim.webp', restore: { x: 580, y: 200, size: 160 }, detect: { x: 470, y: 350, size: 48 } },
+  { id: 'skyrim', name: 'Skyrim', src: 'figures/skyrim.webp', restore: { x: 580, y: 200, size: 160 } },
   { id: 'dead-cells', name: 'Dead Cells', src: 'figures/dead-cells.webp', restore: { x: 136, y: 520, size: 160 }, detect: { x: 28, y: 624, size: 48 } },
 ]
 
@@ -30,7 +30,7 @@ export const bench = {
     sharp: ['Bicúbico + nitidez', 'Bicubic + sharpening', 'バイキュービック＋鮮鋭化'],
   } as Record<Method, Text>,
   psnr: ['PSNR nesta área', 'PSNR in this area', 'この範囲のPSNR'] as Text,
-  restoreCaption: ['São métodos clássicos, sem rede neural: a linha de base que um modelo de super-resolução precisa vencer. PSNR mais alto significa mais próximo do original. Quadro do dataset SRGame.', 'These are classic methods with no neural network: the baseline a super-resolution model has to beat. Higher PSNR means closer to the original. Frame from the SRGame dataset.', 'ニューラルネットワークを使わない古典的な手法で、超解像モデルが超えるべき基準です。PSNRが高いほど元画像に近くなります。画像はSRGameデータセットより。'] as Text,
+  restoreCaption: ['São métodos clássicos, sem rede neural: a linha de base que um modelo de super-resolução precisa vencer. PSNR mais alto significa mais próximo do original. A redução usa bicúbico sem filtro anti-aliasing, como no OpenCV, e por isso o bilinear às vezes pontua mais. Quadro do dataset SRGame.', 'These are classic methods with no neural network: the baseline a super-resolution model has to beat. Higher PSNR means closer to the original. The reduction uses bicubic without an anti-aliasing filter, as OpenCV does, so bilinear sometimes scores higher. Frame from the SRGame dataset.', 'ニューラルネットワークを使わない古典的な手法で、超解像モデルが超えるべき基準です。PSNRが高いほど元画像に近くなります。縮小にはOpenCVと同じくアンチエイリアスなしのバイキュービックを使うため、バイリニアの値が上回ることもあります。画像はSRGameデータセットより。'] as Text,
   detectHelp: ['Coloque o quadrado sobre algo que se repete. A busca procura regiões parecidas no quadro inteiro.', 'Place the square over something that repeats. The search looks for similar regions across the whole frame.', '画像内で繰り返し現れるものに枠を合わせてください。フレーム全体から似た領域を探します。'] as Text,
   threshold: ['Limiar de semelhança', 'Similarity threshold', '類似度のしきい値'] as Text,
   response: ['Mapa de semelhança', 'Similarity map', '類似度マップ'] as Text,

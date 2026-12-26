@@ -23,7 +23,7 @@ function picture(map: Gray) {
 
 export default function Detect({ frame }: { frame: Frame }) {
   const { t, locale } = useLanguage()
-  const [box, setBox] = useState(frame.detect)
+  const [box, setBox] = useState(frame.detect!)
   const [threshold, setThreshold] = useState(0.8)
   const [last, setLast] = useState<Search | null>(null)
   const pixels = usePixels(frame.src)

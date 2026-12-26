@@ -8,7 +8,7 @@ export const research = {
   before: ['Antes', 'Before', '再学習前'] as Text,
   after: ['Depois', 'After', '再学習後'] as Text,
   chart1: ['Imagens usadas no mestrado, por origem', 'Images used in the master’s, by source', '修士研究で使用した画像数（出典別）'] as Text,
-  chart1Note: ['Quantidades apresentadas na defesa. No GameIR, são pares de baixa e alta resolução.', 'Counts presented at the defense. For GameIR, these are low/high resolution pairs.', '審査発表時の枚数。GameIRは低・高解像度のペア数。'] as Text,
+  chart1Note: ['Só o Throne and Liberty foi capturado para o mestrado. O GameIR é de Zhou et al. (2024), gerado no simulador CARLA, e o Atronach Detector é de eccLykta (GitHub, 2021). Quantidades da dissertação, exceto a do GameIR, que vem da defesa e conta pares de baixa e alta resolução.', 'Only Throne and Liberty was captured for the master’s. GameIR is by Zhou et al. (2024), generated in the CARLA simulator, and Atronach Detector is by eccLykta (GitHub, 2021). Counts come from the dissertation, except GameIR, which comes from the defense and counts low/high resolution pairs.', '修士研究のために撮影したのはThrone and Libertyのみです。GameIRはZhouら（2024）がCARLAシミュレータで作成、Atronach DetectorはeccLykta（GitHub、2021）によるものです。枚数は論文に基づきます。GameIRのみ審査発表時の数で、低・高解像度のペア数です。'] as Text,
   chart2: ['Qualidade após reduzir e ampliar a imagem (PSNR, em dB)', 'Quality after shrinking and enlarging the image (PSNR, dB)', '縮小・拡大後の画質（PSNR、dB）'] as Text,
   chart2Note: ['Resultados do TCC, no dataset SRGame. Quanto maior, mais próxima do original.', 'Bachelor’s thesis results on the SRGame dataset. Higher means closer to the original.', '卒業論文でのSRGameデータセットの結果。値が大きいほど元画像に近い。'] as Text,
   methods: [['Bicúbico', 'Bicubic', 'バイキュービック'], ['Bicúbico + borrão', 'Bicubic + blur', 'バイキュービック＋ぼかし'], ['Bicúbico + sal e pimenta', 'Bicubic + salt and pepper', 'バイキュービック＋ごま塩ノイズ']] as Text[],
@@ -25,7 +25,7 @@ export const research = {
   inPt: ['Texto em português.', 'Text in Portuguese.', '本文はポルトガル語。'] as Text,
 }
 export const insights: { h: Text; p: Text }[] = [
-  { h: ['Treinar com imagens de jogos compensa', 'Training on game images pays off', 'ゲーム画像での学習は効果がある'], p: ['Re-treinado, o HAT passou de 37,3 para 42,1 dB no GameIR e superou o Real-ESRGAN nos três conjuntos de imagens.', 'After retraining, HAT went from 37.3 to 42.1 dB on GameIR and beat Real-ESRGAN on all three image sets.', '再学習により、HATはGameIRで37.3 dBから42.1 dBに向上。3つのデータセットすべてでReal-ESRGANを上回りました。'] },
+  { h: ['Treinar com imagens de jogos compensa', 'Training on game images pays off', 'ゲーム画像での学習は効果がある'], p: ['Re-treinado, o HAT passou de 37,3 para 42,1 dB no GameIR e teve a maior média de PSNR nos três conjuntos. No Throne and Liberty, a diferença para o Real-ESRGAN não foi estatisticamente significativa (p = 0,90).', 'After retraining, HAT went from 37.3 to 42.1 dB on GameIR and had the highest mean PSNR on all three sets. On Throne and Liberty, the difference from Real-ESRGAN was not statistically significant (p = 0.90).', '再学習により、HATはGameIRで37.3 dBから42.1 dBに向上。3つのデータセットすべてで平均PSNRが最も高くなりました。ただしThrone and Libertyでは、Real-ESRGANとの差は統計的に有意ではありません（p = 0.90）。'] },
   { h: ['A geometria da cena parece ajudar', 'Scene geometry seems to help', 'シーンの幾何情報が役立つ可能性'], p: ['Os maiores ganhos vieram do GameIR, o único conjunto com mapas de profundidade e segmentação (G-buffers). Isso sugere que vale aproveitar dados que o jogo já calcula.', 'The largest gains came from GameIR, the only set with depth and segmentation maps (G-buffers). This suggests it is worth using data the game already computes.', '最も大きく向上したのは、深度・セグメンテーションマップ（Gバッファ）を含む唯一のデータセットGameIRでした。ゲームが既に計算している情報を活用する価値がありそうです。'] },
   { h: ['O próximo limite é o equilíbrio dos dados', 'The next limit is data balance', '次の課題はデータの偏り'], p: ['A maior parte das imagens vem do GameIR. Mais jogos, outras engines e quadros em sequência são os próximos passos naturais.', 'Most images come from GameIR. More games, other engines and frame sequences are the natural next steps.', '画像の大半はGameIR由来です。対象ゲームやエンジンを増やし、連続フレームを扱うことが次のステップです。'] },
 ]
@@ -71,7 +71,7 @@ export const docs: Doc[] = [
 
 export const imageSources = [
   { name: 'GameIR', count: 19200 },
-  { name: 'Skyrim (Atronach Detector)', count: 2800 },
+  { name: 'Skyrim (Atronach Detector)', count: 2400 },
   { name: 'Throne and Liberty', count: 1000 },
 ]
 /** PSNR em dB; uma linha por método de `research.methods`, uma coluna por escala. */

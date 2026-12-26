@@ -27,5 +27,5 @@ function Page() {
 }
 
 export default function App() {
-  return <LanguageProvider title={t => `Lucas Andrade Tenório | ${t(ui.role)}`}><Page /></LanguageProvider>
+  return <LanguageProvider title={t => `Lucas Andrade Tenório | ${t(ui.role)}`} description={ui.description}><Page /></LanguageProvider>
 }

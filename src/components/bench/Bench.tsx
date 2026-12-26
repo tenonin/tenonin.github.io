@@ -13,14 +13,15 @@ export default function Bench() {
   const { t } = useLanguage()
   const [mode, setMode] = useState<Mode>('restore')
   const [chosen, setChosen] = useState(first)
-  const frame = frames.find(f => f.id === chosen[mode])!
+  const available = frames.filter(f => f[mode])
+  const frame = available.find(f => f.id === chosen[mode])!
   const Experiment = mode === 'restore' ? Restore : Detect
   return (
     <section className="bench" aria-labelledby="bench-title">
       <div className="bench-bar">
         <h2 id="bench-title">{t(bench.title)}</h2>
         <Choice label={t(bench.mode)} value={mode} options={[{ id: 'restore', name: t(bench.restore) }, { id: 'detect', name: t(bench.detect) }]} onChange={setMode} />
-        <Choice label={t(bench.frame)} value={frame.id} options={frames} onChange={id => setChosen({ ...chosen, [mode]: id })} />
+        {available.length > 1 && <Choice label={t(bench.frame)} value={frame.id} options={available} onChange={id => setChosen({ ...chosen, [mode]: id })} />}
       </div>
       <Experiment key={mode + frame.id} frame={frame} />
       {mode === 'restore' && <p className="caption"><b>{t(ui.figure)} 1.</b> {t(bench.restoreCaption)}</p>}
