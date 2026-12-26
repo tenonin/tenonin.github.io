@@ -4,15 +4,16 @@ Site em React, TypeScript e Vite, em português, inglês e japonês: https://ten
 
 ## Arquitetura
 
-As dependências apontam sempre para baixo: seções usam componentes, e ambos leem conteúdo e idioma.
+As dependências apontam sempre para baixo: seções usam componentes, e ambos leem conteúdo e idioma. `src/vision/` não conhece React nem o navegador.
 
 | Pasta | Responsabilidade |
 | --- | --- |
 | `src/sections/` | Partes da página, na ordem em que aparecem |
-| `src/components/` | Peças reutilizáveis: cartão de projeto, gráficos, leitor de PDF, comparador |
+| `src/components/` | Peças reutilizáveis: bancada de visão, visualizador de saídas, gráficos, leitor de PDF |
+| `src/vision/` | Algoritmos de imagem: redimensionamento, PSNR, busca por modelo |
 | `src/content/` | Textos e dados, sem código de interface |
 | `src/i18n/` | Escolha do idioma, tradução e contexto do React |
-| `tests/` | Testes do conteúdo e da escolha de idioma |
+| `tests/` | Testes dos algoritmos (comparados com o OpenCV), do conteúdo e do idioma |
 
 Para mudar um texto, edite `src/content/`. Cada texto é `[português, inglês, japonês]`.
 

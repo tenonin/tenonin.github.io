@@ -16,9 +16,9 @@ function Page() {
       <Header />
       <main id="main">
         <Hero />
-        <Experience />
-        <Projects />
         <Research />
+        <Projects />
+        <Experience />
         <Background />
         <Contact />
       </main>

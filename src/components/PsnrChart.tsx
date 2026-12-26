@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { psnr, research, scales } from '../content/research'
+import { ui } from '../content/ui'
 import { useLanguage } from '../i18n/LanguageProvider'
 
-export default function PsnrChart() {
+export default function PsnrChart({ figure }: { figure: number }) {
   const { t, locale } = useLanguage()
   const [hot, setHot] = useState<number | null>(null)
   const f = (v: number) => v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   const x = (i: number) => 50 + i * 145, y = (v: number) => 210 - ((v - 15) / 20) * 190
   return (
     <figure className="chart">
-      <figcaption>{t(research.chart2)}</figcaption>
+      <figcaption><b>{t(ui.figure)} {figure}.</b> {t(research.chart2)}</figcaption>
       <ul className="legend">{research.methods.map((m, i) => <li key={i}><i className={`k${i}`} />{t(m)}</li>)}</ul>
       <svg viewBox="0 0 400 240" aria-hidden="true" onPointerLeave={() => setHot(null)}>
         {[15, 20, 25, 30, 35].map(v => <g key={v}><line className="grid" x1="36" x2="390" y1={y(v)} y2={y(v)} /><text x="28" y={y(v) + 4} textAnchor="end">{v}</text></g>)}

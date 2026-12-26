@@ -1,14 +1,16 @@
 import type { Text } from '../i18n/languages'
 
 export const ui = {
-  nav: { exp: ['Experiência', 'Experience', '職歴'], proj: ['Projetos', 'Projects', 'プロジェクト'], tese: ['Pesquisa', 'Research', '研究'], contato: ['Contato', 'Contact', '連絡先'] } as Record<string, Text>,
+  nav: { tese: ['Pesquisa', 'Research', '研究'], proj: ['Projetos', 'Projects', 'プロジェクト'], exp: ['Experiência', 'Experience', '職歴'], contato: ['Contato', 'Contact', '連絡先'] } as Record<string, Text>,
   role: ['Engenheiro de visão computacional e machine learning', 'Computer vision and machine learning engineer', 'コンピュータビジョン・機械学習エンジニア'] as Text,
-  hero: ['Pesquiso e desenvolvo modelos que enxergam: rostos dentro do carro, assinaturas em documentos e texturas de jogos. Trabalho com visão computacional desde 2022, do dataset à implantação.', 'I research and build models that see: faces inside a car, signatures in documents, textures in games. I have worked in computer vision since 2022, from dataset to deployment.', '車内の顔、書類の署名、ゲームのテクスチャなど、「見る」モデルを研究・開発しています。2022年から、データセット作成から本番導入までコンピュータビジョンに携わっています。'] as Text,
-  seeProjects: ['Ver projetos', 'See projects', 'プロジェクトを見る'] as Text,
-  seeThesis: ['Ler a pesquisa', 'Read the research', '研究を読む'] as Text,
+  question: ['Pesquiso como treinar super-resolução para jogos quando os dados e as redes da indústria são segredo.', 'I research how to train super-resolution for games when the industry keeps its data and networks secret.', 'ゲーム業界がデータもネットワークも公開しない中で、超解像モデルをどう学習させるかを研究しています。'] as Text,
+  thesis: ['Dissertação', 'Dissertation', '修士論文'] as Text,
+  figure: ['Figura', 'Figure', '図'] as Text,
+  asks: ['Pergunta', 'Question', '問い'] as Text,
+  context: ['Contexto', 'Context', '背景'] as Text,
+  method: ['Método', 'Method', '手法'] as Text,
   expTitle: ['Experiência', 'Experience', '職歴'] as Text,
   projTitle: ['Projetos', 'Projects', 'プロジェクト'] as Text,
-  projIntro: ['Projetos de trabalho, pesquisa e faculdade.', 'Projects from work, research and university.', '仕事・研究・大学で取り組んだプロジェクトです。'] as Text,
   repos: ['Repositórios', 'Repositories', 'リポジトリ'] as Text,
   mine: ['Minha parte', 'My part', '担当'] as Text,
   code: ['Código', 'Code', 'コード'] as Text,
