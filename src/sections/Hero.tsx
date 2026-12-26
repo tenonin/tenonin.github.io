@@ -11,11 +11,8 @@ export default function Hero() {
       <section className="hero">
         <h1>Lucas Andrade Tenório</h1>
         <p className="role">{t(ui.role)}</p>
-        <div>
-          <p className="question">{t(ui.question)}</p>
-          <p className="now">{t(ui.now)}</p>
-          <p className="links"><a href="#tese">{t(ui.thesis)}</a>{contact.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}<a href={'mailto:' + contact.email}>E-mail</a></p>
-        </div>
+        <dl className="roles">{ui.roles.map(r => <div key={r.h[0]}><dt>{t(r.h)}</dt><dd>{t(r.p)}</dd></div>)}</dl>
+        <p className="links"><a href="#tese">{t(ui.thesis)}</a><a href="#proj">{t(ui.projTitle)}</a>{contact.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}<a href={'mailto:' + contact.email}>E-mail</a></p>
       </section>
       <Bench />
     </>

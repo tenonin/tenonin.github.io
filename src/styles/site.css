@@ -32,11 +32,10 @@ figcaption{color:var(--mut);font-size:.9375rem;line-height:1.5}figcaption b,.cap
 .btn.ghost{background:none;color:var(--ink)}.btn:hover{text-decoration:underline}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem}
 
-.hero{display:grid;grid-template-columns:1fr 1.7fr;gap:1.25rem 3rem;padding-block:clamp(1.75rem,3.5vw,2.75rem)}
-h1{grid-column:1/-1;font-size:clamp(2.25rem,6.1vw,4.9rem);font-weight:760;font-stretch:125%;letter-spacing:-.025em;line-height:1.02}
-.role{color:var(--mut);max-width:17em;word-break:auto-phrase}
-.now{color:var(--mut);margin-bottom:.9rem}
-.question{font-size:clamp(1.25rem,2.2vw,1.625rem);line-height:1.35;font-weight:500;margin-bottom:.9rem}:lang(ja) .question{line-height:1.6}
+.hero{display:grid;gap:1.1rem;padding-block:clamp(1.75rem,3.5vw,2.5rem)}
+h1{font-size:clamp(2.25rem,6.1vw,4.9rem);font-weight:760;font-stretch:125%;letter-spacing:-.025em;line-height:1.02}
+.role{font-size:clamp(1.25rem,2.2vw,1.625rem);line-height:1.35;font-weight:600;text-wrap:balance;word-break:auto-phrase}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem}.roles dt{font-weight:650}.roles dd{color:var(--mut);line-height:1.5}
 
 .bench{--ink:#f1f2f2;--mut:#aab2b5;--line:#41484b;--acc:#ffd400;background:#17191b;color:var(--ink);padding-block:1.5rem 2.25rem}
 .bench-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-bottom:1rem}.bench-bar h2{margin-right:auto}
@@ -107,8 +106,8 @@ polyline{fill:none;stroke-width:2;stroke-linejoin:round}circle{stroke:var(--card
 .facts{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem 4rem;border-top:1px solid var(--line)}.facts h2{margin-bottom:.75rem}.facts dl>div{padding:.6rem 0;border-top:1px solid var(--line)}.facts dt{font-weight:600}.facts dd{color:var(--mut)}
 .contact .intro{margin-bottom:.5rem}.big{font-size:clamp(1.25rem,4vw,2rem);font-weight:600;margin-bottom:.75rem;overflow-wrap:anywhere}
 
-@media(max-width:820px){.split,.hero,.bench-body,.with-video,.facts,.job{grid-template-columns:minmax(0,1fr)}.others li,.summary>div{grid-template-columns:minmax(0,1fr)}
-h1{font-size:clamp(2.1rem,10.6vw,4rem)}.split>h2{font-size:1.75rem}h3{font-size:1.4375rem}.role{max-width:none}.hero{gap:1rem}
+@media(max-width:820px){.split,.roles,.bench-body,.with-video,.facts,.job{grid-template-columns:minmax(0,1fr)}.others li,.summary>div{grid-template-columns:minmax(0,1fr)}
+h1{font-size:clamp(2.1rem,10.6vw,4rem)}.split>h2{font-size:1.75rem}h3{font-size:1.4375rem}.hero{gap:1rem}
 .top{position:static;flex-wrap:wrap;gap:0 1rem}nav{gap:1.1rem;font-size:.9375rem}.langs{margin-left:auto}html{scroll-padding-top:1rem}
 .match{border-width:1px}.match b{font-size:.625rem;line-height:1.1}.bench-bar h2{width:100%}.slider{flex-wrap:wrap;gap:0 1rem}.slider span{flex:1 0 100%}.slider input{min-height:36px}
 .side select{font-size:.875rem;padding:.25rem}.viewer-body{gap:.5rem}.viewer-body>:is(.frame,.controls){grid-column:1/-1}.controls{margin-top:.5rem}

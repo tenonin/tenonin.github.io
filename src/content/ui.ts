@@ -2,10 +2,12 @@ import type { Text } from '../i18n/languages'
 
 export const ui = {
   nav: { tese: ['Pesquisa', 'Research', '研究'], proj: ['Projetos', 'Projects', 'プロジェクト'], exp: ['Experiência', 'Experience', '職歴'], contato: ['Contato', 'Contact', '連絡先'] } as Record<string, Text>,
-  role: ['Engenheiro de visão computacional e machine learning', 'Computer vision and machine learning engineer', 'コンピュータビジョン・機械学習エンジニア'] as Text,
-  description: ['Portfólio de Lucas Andrade Tenório: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.', 'Portfolio of Lucas Andrade Tenório: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.', 'Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。'] as Text,
-  now: ['Hoje: monitoramento de motoristas no CESAR. Antes: IA para documentos na DI2WIN.', 'Now: driver monitoring at CESAR. Before: document AI at DI2WIN.', '現在：CESARでドライバーモニタリング。以前：DI2WINで文書AI。'] as Text,
-  question: ['Pesquiso como treinar super-resolução para jogos quando os dados e as redes da indústria são segredo.', 'I research how to train super-resolution for games when the industry keeps its data and networks secret.', 'ゲーム業界がデータもネットワークも公開しない中で、超解像モデルをどう学習させるかを研究しています。'] as Text,
+  role: ['Pesquisador em visão computacional e engenheiro de software', 'Computer vision researcher and software engineer', 'コンピュータビジョン研究者・ソフトウェアエンジニア'] as Text,
+  description: ['Lucas Andrade Tenório, pesquisador em visão computacional e engenheiro de software: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.', 'Lucas Andrade Tenório, computer vision researcher and software engineer: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.', 'コンピュータビジョン研究者・ソフトウェアエンジニア、Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。'] as Text,
+  roles: [
+    { h: ['Pesquisa', 'Research', '研究'], p: ['Pesquiso visão computacional no CESAR, em monitoramento de motoristas. No mestrado, estudei como treinar super-resolução para jogos, área em que a indústria não abre dados nem redes.', 'I research computer vision at CESAR, on driver monitoring. In my master’s I studied how to train super-resolution for games, a field where the industry shares neither data nor networks.', 'CESARでコンピュータビジョン（ドライバーモニタリング）を研究。修士課程では、業界がデータもネットワークも公開しない中で、ゲーム向け超解像モデルの学習方法を研究しました。'] },
+    { h: ['Engenharia de software', 'Software engineering', 'ソフトウェアエンジニアリング'], p: ['Levo modelos até a produção: APIs e backends, filas de treino em GPU, Docker, implantação automatizada e testes. Liderei um sistema de análise de documentos de ponta a ponta.', 'I take models to production: APIs and backends, GPU training queues, Docker, automated deployment and testing. I led an end-to-end document analysis system.', 'モデルを本番環境まで届けます。API・バックエンド、GPU学習キュー、Docker、デプロイの自動化とテストに対応。文書解析システムの開発を一貫して主導しました。'] },
+  ] as { h: Text; p: Text }[],
   thesis: ['Dissertação', 'Dissertation', '修士論文'] as Text,
   figure: ['Figura', 'Figure', '図'] as Text,
   asks: ['Pergunta', 'Question', '問い'] as Text,
