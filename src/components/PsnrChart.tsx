@@ -11,7 +11,7 @@ export default function PsnrChart({ figure }: { figure: number }) {
   const svg = useRef<SVGSVGElement>(null)
   const [width, setWidth] = useState(400)
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)))
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(Math.round(entry.contentRect.width), 200)))
     observer.observe(svg.current!)
     return () => observer.disconnect()
   }, [])

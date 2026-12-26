@@ -1,3 +1,24 @@
+/* Fontes do sistema ajustadas às medidas da Archivo, para nada mudar de lugar quando ela carrega. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  font-weight: 100 900;
+  font-stretch: 100%;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 98.3%;
+  ascent-override: 89.4%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Fallback';
+  font-weight: 100 900;
+  font-stretch: 125%;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 127.4%;
+  ascent-override: 69%;
+  descent-override: 16.5%;
+  line-gap-override: 0%;
+}
 :root {
   color-scheme: light dark;
   --bg: #f3f4f3;
@@ -10,7 +31,9 @@
   --s1: #e0481f;
   --s2: #12876b;
   --mark: #ffd400;
-  --f: 'Archivo Variable', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif;
+  --f:
+    'Archivo Variable', 'Archivo Fallback', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP',
+    system-ui, sans-serif;
   --side: max(1.25rem, calc((100vw - 1180px) / 2));
 }
 @media (prefers-color-scheme: dark) {

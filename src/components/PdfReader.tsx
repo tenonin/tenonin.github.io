@@ -12,6 +12,9 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
   const cv = useRef<HTMLCanvasElement>(null),
     box = useRef<HTMLDivElement>(null),
     text = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  // Quem abre o leitor pelo teclado já cai dentro dele. Ao fechar, o foco segue no botão usado.
+  useEffect(() => root.current!.focus(), [])
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null)
   const [n, setN] = useState(start)
   const [draft, setDraft] = useState<string | null>(null)
@@ -95,7 +98,7 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
     setDraft(null)
   }
   return (
-    <div className="reader">
+    <div className="reader" ref={root} tabIndex={-1} role="group" aria-label={doc.title}>
       <div className="reader-bar">
         <button onClick={() => go(n - 1)} disabled={n <= 1} aria-label={t(r.prev)}>
           ←
@@ -138,7 +141,7 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
       <p className="sr" role="status">
         {total ? `${t(r.page)} ${n} / ${total}` : ''}
       </p>
-      <div className="reader-page" ref={box} tabIndex={0} role="region" aria-label={doc.title}>
+      <div className="reader-page" ref={box} tabIndex={0} role="region" aria-label={`${t(r.page)} ${n}`}>
         {err ? <p>{t(r.error)}</p> : !pdf && <p>{t(r.loading)}</p>}
         <div className="sheet" hidden={!pdf || err}>
           <canvas ref={cv} aria-hidden="true" />

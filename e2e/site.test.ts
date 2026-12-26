@@ -64,4 +64,15 @@ it('mostra o conteúdo sem JavaScript', async () => {
   expect(await plain.locator('h1').textContent()).toBe('Lucas Andrade Tenório')
   await context.close()
 })
+it.each([
+  ['o quadro', '**/dead-cells.webp'],
+  ['o script de busca', '**/search.worker-*.js'],
+])('avisa quando %s não carrega', async (_, file) => {
+  const broken = await browser.newPage()
+  await broken.route(file, route => route.abort())
+  await broken.goto(url + 'en/')
+  await broken.getByRole('button', { name: 'Detect', exact: true }).click()
+  await expect.poll(() => broken.locator('.results').textContent(), { timeout: 5_000 }).toContain('could not run')
+  await broken.close()
+})
 it('não gera erros no console', () => expect(errors).toEqual([]))
