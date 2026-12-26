@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { bench, frameSize, type Frame } from '../../content/bench'
+import { bench, frameSize, targets, type Frame } from '../../content/bench'
 import { ui } from '../../content/ui'
 import { useLanguage } from '../../i18n/LanguageProvider'
 import { pixels as blank, resizeBox, type Box, type Gray } from '../../vision/image'
@@ -51,11 +51,12 @@ export default function Detect({ frame }: { frame: Frame }) {
     <div className="bench-body">
       <div>
         <p className="help">{t(bench.detectHelp)}</p>
+        <p className="targets">{t(bench.tryOn)} {targets.map(o => <button key={o.id} onClick={() => { setBox(o.box); setThreshold(o.threshold) }}>{t(o.name)}</button>)}</p>
         <FrameBox src={frame.src} alt={frame.name} width={width} height={height} box={box} onBox={setBox}>
           {shown.slice(1).map(m => (
             <span className="match" key={`${m.x},${m.y}`} aria-hidden="true" style={{ left: percent(m.x, width), top: percent(m.y, height), width: percent(m.size, width), height: percent(m.size, height) }}><b>{number(m.score)}</b></span>))}
         </FrameBox>
-        <Slider label={t(bench.size)} value={box.size} text={`${box.size} px`} min={24} max={160} step={4} onChange={v => setBox(resizeBox(box, v, width, height))} />
+        <Slider label={t(bench.size)} value={box.size} text={`${box.size} px`} min={16} max={160} step={4} onChange={v => setBox(resizeBox(box, v, width, height))} />
         <Slider label={t(bench.threshold)} value={threshold} text={number(threshold)} min={0.5} max={0.95} step={0.05} onChange={setThreshold} />
       </div>
       <div className="results">

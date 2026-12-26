@@ -27,12 +27,12 @@ describe('conteúdo', () => {
   })
   it('tem todos os vídeos, capas, imagens e documentos citados', () => {
     const files = [
-      ...projects.projects.flatMap(p => p.video ? [`media/${p.video}.mp4`, `media/${p.video}.jpg`] : []),
+      ...projects.projects.flatMap(p => p.video ? [`/media/${p.video}.mp4`, `/media/${p.video}.webp`] : []),
       ...research.docs.map(d => d.file),
       ...bench.frames.map(f => f.src),
       ...bench.outputs.datasets.flatMap(d => ['mapa', ...bench.outputs.models.map(m => m.id)].map(m => bench.outputFile(d.id, m))),
     ]
-    expect(files.filter(f => !existsSync(`public/${f}`))).toEqual([])
+    expect(files.filter(f => !existsSync(`public${f}`))).toEqual([])
   })
   it('tem um valor de PSNR para cada método e escala', () => {
     expect(research.psnr).toHaveLength(research.research.methods.length)

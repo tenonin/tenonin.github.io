@@ -6,10 +6,12 @@ import { resizeBox } from '../vision/image'
 import Choice from './Choice'
 import FrameBox from './FrameBox'
 import Slider from './Slider'
+import { useNear } from './useNear'
 
 /** Mesma região de duas saídas dos modelos, lado a lado. */
 export default function OutputViewer() {
   const { t } = useLanguage()
+  const [root, near] = useNear<HTMLElement>()
   const [dataset, setDataset] = useState(outputs.datasets[0])
   const [box, setBox] = useState(dataset.box)
   const [models, setModels] = useState(['hat-antes', 'hat-depois'])
@@ -20,7 +22,7 @@ export default function OutputViewer() {
     setDataset(d); setBox(d.box)
   }
   return (
-    <figure className="viewer">
+    <figure className="viewer" id="saidas" ref={root}>
       <h4>{t(viewer.title)}</h4>
       <div className="viewer-body">
         {models.map((model, side) => (
@@ -28,10 +30,10 @@ export default function OutputViewer() {
             <select aria-label={labels[side]} value={model} onChange={e => setModels(models.map((m, i) => i === side ? e.target.value : m))}>
               {outputs.models.map(m => <option key={m.id} value={m.id}>{t(m.name)}</option>)}
             </select>
-            <div className="zoom"><img key={id + model} loading="lazy" src={outputFile(id, model)} width={width} height={height} alt={`${name}, ${t(outputs.models.find(m => m.id === model)!.name)}`}
+            <div className="zoom"><img key={id + model} src={near ? outputFile(id, model) : undefined} width={width} height={height} alt={`${name}, ${t(outputs.models.find(m => m.id === model)!.name)}`}
               style={{ width: `${width / box.size * 100}%`, transform: `translate(${-box.x / width * 100}%, ${-box.y / height * 100}%)` }} /></div>
           </div>))}
-        <FrameBox src={outputFile(id, 'mapa')} alt={name} width={width} height={height} box={box} onBox={setBox} />
+        <FrameBox src={near ? outputFile(id, 'mapa') : undefined} alt={name} width={width} height={height} box={box} onBox={setBox} />
         <div className="controls">
           <p>{t(viewer.help)}</p>
           <Choice label={t(viewer.dataset)} value={id} options={outputs.datasets} onChange={choose} />

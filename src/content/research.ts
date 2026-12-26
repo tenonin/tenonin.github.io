@@ -22,7 +22,12 @@ export const research = {
   copy: ['Copiar BibTeX', 'Copy BibTeX', 'BibTeXをコピー'] as Text,
   copied: ['Copiado.', 'Copied.', 'コピーしました。'] as Text,
   copyFailed: ['Não foi possível copiar. Selecione o texto acima.', 'Could not copy. Select the text above.', 'コピーできませんでした。上のテキストを選択してください。'] as Text,
-  inPt: ['Texto em português.', 'Text in Portuguese.', '本文はポルトガル語。'] as Text,
+  inPt: ['Texto em português.', 'Text in Portuguese, with an abstract in English.', '本文はポルトガル語、英語の要旨付き。'] as Text,
+  translation: ['Título:', 'Translated title:', '題名の訳：'] as Text,
+  readAbstract: ['Ler o resumo em inglês', 'Read the English abstract', '英語の要旨を読む'] as Text,
+  openPdf: ['Abrir o PDF', 'Open the PDF', 'PDFを開く'] as Text,
+  jump: ['Ir para', 'Go to', '移動先'] as Text,
+  sources: ['Fontes:', 'Sources:', '出典：'] as Text,
 }
 export const insights: { h: Text; p: Text }[] = [
   { h: ['Treinar com imagens de jogos compensa', 'Training on game images pays off', 'ゲーム画像での学習は効果がある'], p: ['Re-treinado, o HAT passou de 37,3 para 42,1 dB no GameIR e teve a maior média de PSNR nos três conjuntos. No Throne and Liberty, a diferença para o Real-ESRGAN não foi estatisticamente significativa (p = 0,90).', 'After retraining, HAT went from 37.3 to 42.1 dB on GameIR and had the highest mean PSNR on all three sets. On Throne and Liberty, the difference from Real-ESRGAN was not statistically significant (p = 0.90).', '再学習により、HATはGameIRで37.3 dBから42.1 dBに向上。3つのデータセットすべてで平均PSNRが最も高くなりました。ただしThrone and Libertyでは、Real-ESRGANとの差は統計的に有意ではありません（p = 0.90）。'] },
@@ -30,15 +35,28 @@ export const insights: { h: Text; p: Text }[] = [
   { h: ['O próximo limite é o equilíbrio dos dados', 'The next limit is data balance', '次の課題はデータの偏り'], p: ['A maior parte das imagens vem do GameIR. Mais jogos, outras engines e quadros em sequência são os próximos passos naturais.', 'Most images come from GameIR. More games, other engines and frame sequences are the natural next steps.', '画像の大半はGameIR由来です。対象ゲームやエンジンを増やし、連続フレームを扱うことが次のステップです。'] },
 ]
 
-export type Doc = { id: string; file: string; size: string; title: string; kind: Text; byline: Text; summary: { h: Text; p: Text }[]; bibtex: string }
+/** Seções e páginas do PDF, para o índice do leitor. */
+export type Outline = { t: Text; page: number }[]
+export type Doc = { id: string; file: string; size: string; title: string; translated: Text; abstractPage: number; outline: Outline; kind: Text; byline: Text; summary: { h: Text; p: Text }[]; bibtex: string }
+const abstract: Text = ['Resumo', 'Abstract (Portuguese)', '要旨（ポルトガル語）']
+const english: Text = ['Resumo em inglês', 'Abstract (English)', '要旨（英語）']
+const intro: Text = ['Introdução', 'Introduction', '序論']
+const theory: Text = ['Fundamentação teórica', 'Background', '理論的背景']
+const review: Text = ['Revisão bibliográfica', 'Literature review', '先行研究']
+const results: Text = ['Resultados', 'Results', '結果']
+const conclusion: Text = ['Conclusão', 'Conclusion', '結論']
+const references: Text = ['Referências', 'References', '参考文献']
 const finding: Text = ['Resultado', 'Finding', '結果']
 export const docs: Doc[] = [
-  { id: 'mestrado', file: 'docs/dissertacao-mestrado.pdf', size: '18 MB', title: 'Super-resolução de imagens em jogos digitais baseados em deep learning: construção de dataset e análise comparativa de modelos',
+  { id: 'mestrado', file: '/docs/dissertacao-mestrado.pdf', size: '18 MB', title: 'Super-resolução de imagens em jogos digitais baseados em deep learning: construção de dataset e análise comparativa de modelos',
+    translated: ['Super-resolução de imagens em jogos digitais baseados em deep learning: construção de dataset e análise comparativa de modelos', 'Deep learning super-resolution for digital games: dataset construction and comparative analysis of models', '深層学習によるデジタルゲーム画像の超解像：データセット構築とモデルの比較分析'],
+    abstractPage: 6,
+    outline: [{ t: abstract, page: 5 }, { t: english, page: 6 }, { t: intro, page: 14 }, { t: theory, page: 21 }, { t: review, page: 36 }, { t: ui.method, page: 44 }, { t: results, page: 52 }, { t: conclusion, page: 71 }, { t: references, page: 73 }],
     kind: ['Dissertação de mestrado', 'Master’s dissertation', '修士論文'],
     byline: ['Lucas Andrade Tenório. Orientação de Beatriz Leandro Bonafini. Mestrado Profissional em Engenharia de Software, CESAR School, Recife, 2026. Defendida em 10 de novembro de 2025.', 'Lucas Andrade Tenório. Supervised by Beatriz Leandro Bonafini. Professional Master’s in Software Engineering, CESAR School, Recife, 2026. Defended on 10 November 2025.', 'Lucas Andrade Tenório著、指導教員Beatriz Leandro Bonafini。CESAR School ソフトウェア工学専門職修士課程、レシフェ、2026年。2025年11月10日審査。'],
     summary: [
       { h: ui.asks, p: ['Empresas como NVIDIA e AMD não divulgam as redes nem os dados que usam. O que muda quando modelos públicos são re-treinados com imagens de jogos?', 'Companies such as NVIDIA and AMD do not disclose their networks or data. What changes when public models are retrained on game images?', 'NVIDIAやAMDなどの企業は、ネットワークも学習データも公開していません。公開モデルをゲーム画像で再学習させると何が変わるのか。'] },
-      { h: ui.method, p: ['Real-ESRGAN e HAT, antes e depois do re-treinamento, em três conjuntos de imagens: Skyrim, Throne and Liberty e GameIR. Os modelos ampliam cada quadro 4 vezes.', 'Real-ESRGAN and HAT, before and after retraining, on three image sets: Skyrim, Throne and Liberty and GameIR. The models upscale each frame 4 times.', 'Real-ESRGANとHATを再学習の前後で比較。対象はSkyrim、Throne and Liberty、GameIRの3つの画像セットで、各フレームを4倍に拡大します。'] },
+      { h: ui.method, p: ['Real-ESRGAN e HAT, antes e depois do re-treinamento, em três conjuntos de imagens: Skyrim, Throne and Liberty e GameIR. Os modelos ampliam cada quadro 4 vezes. O treino usou uma GPU NVIDIA A100. As diferenças entre os modelos foram testadas com t de Student ou Mann-Whitney, conforme o teste de normalidade de Shapiro-Wilk.', 'Real-ESRGAN and HAT, before and after retraining, on three image sets: Skyrim, Throne and Liberty and GameIR. The models upscale each frame 4 times. Training used an NVIDIA A100 GPU. Differences between the models were tested with Student’s t-test or Mann-Whitney, depending on the Shapiro-Wilk normality test.', 'Real-ESRGANとHATを再学習の前後で比較。対象はSkyrim、Throne and Liberty、GameIRの3つの画像セットで、各フレームを4倍に拡大します。学習にはNVIDIA A100を使用。モデル間の差は、シャピロ・ウィルク検定で正規性を確認したうえで、t検定またはマン・ホイットニー検定で検証しました。'] },
       { h: finding, p: ['O re-treinamento aumentou o PSNR dos dois modelos nos três conjuntos. O maior ganho foi do HAT no GameIR: de 37,3 para 42,1 dB.', 'Retraining raised the PSNR of both models on all three sets. The largest gain was HAT on GameIR, from 37.3 to 42.1 dB.', '再学習により、3つのセットすべてで両モデルのPSNRが向上。最大の伸びはGameIRでのHATで、37.3 dBから42.1 dBになりました。'] },
     ],
     bibtex: `@mastersthesis{tenorio2026superresolucao,
@@ -50,7 +68,10 @@ export const docs: Doc[] = [
   type    = {Disserta{\\c c}{\\~a}o (Mestrado Profissional em Engenharia de Software)},
   note    = {Orientadora: Beatriz Leandro Bonafini. Defendida em 10 de novembro de 2025}
 }` },
-  { id: 'tcc', file: 'docs/tcc-srgame-2022.pdf', size: '2 MB', title: 'SRGame: dataset de super-resolução de imagens para jogos',
+  { id: 'tcc', file: '/docs/tcc-srgame-2022.pdf', size: '2 MB', title: 'SRGame: dataset de super-resolução de imagens para jogos',
+    translated: ['SRGame: dataset de super-resolução de imagens para jogos', 'SRGame: super-resolution image dataset for games', 'SRGame：ゲーム向け超解像画像データセット'],
+    abstractPage: 15,
+    outline: [{ t: abstract, page: 13 }, { t: english, page: 15 }, { t: intro, page: 25 }, { t: theory, page: 29 }, { t: ui.method, page: 33 }, { t: results, page: 39 }, { t: conclusion, page: 43 }, { t: references, page: 45 }],
     kind: ['Trabalho de conclusão de curso', 'Bachelor’s thesis', '卒業論文'],
     byline: ['Lucas Andrade Tenório. Orientação de Eldrey Seolin Galindo. Graduação em Ciência da Computação, CESAR School, Recife, 2022.', 'Lucas Andrade Tenório. Supervised by Eldrey Seolin Galindo. B.Sc. in Computer Science, CESAR School, Recife, 2022.', 'Lucas Andrade Tenório著、指導教員Eldrey Seolin Galindo。CESAR School コンピュータサイエンス学士課程、レシフェ、2022年。'],
     summary: [
@@ -73,6 +94,10 @@ export const imageSources = [
   { name: 'GameIR', count: 19200 },
   { name: 'Skyrim (Atronach Detector)', count: 2400 },
   { name: 'Throne and Liberty', count: 1000 },
+]
+export const sourceLinks = [
+  { name: 'GameIR (Zhou et al., 2024)', url: 'https://arxiv.org/abs/2408.16866' },
+  { name: 'Atronach Detector (eccLykta, 2021)', url: 'https://github.com/tesselwait/Atronach_Classifier' },
 ]
 /** PSNR em dB; uma linha por método de `research.methods`, uma coluna por escala. */
 export const scales = ['1/2', '1/3', '1/4']

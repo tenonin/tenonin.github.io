@@ -5,8 +5,8 @@ export type Frame = { id: string; name: string; src: string; restore: Box; detec
 /** Quadros do dataset SRGame (TCC), recortados em 1360 por 765 pixels. Só os que têm algo que se repete servem para detectar. */
 export const frameSize = { width: 1360, height: 765 }
 export const frames: Frame[] = [
-  { id: 'skyrim', name: 'Skyrim', src: 'figures/skyrim.webp', restore: { x: 580, y: 200, size: 160 } },
-  { id: 'dead-cells', name: 'Dead Cells', src: 'figures/dead-cells.webp', restore: { x: 136, y: 520, size: 160 }, detect: { x: 28, y: 624, size: 48 } },
+  { id: 'skyrim', name: 'Skyrim', src: '/figures/skyrim.webp', restore: { x: 580, y: 200, size: 160 } },
+  { id: 'dead-cells', name: 'Dead Cells', src: '/figures/dead-cells.webp', restore: { x: 136, y: 520, size: 160 }, detect: { x: 28, y: 624, size: 48 } },
 ]
 
 export const bench = {
@@ -40,8 +40,16 @@ export const bench = {
   capped: ['São desenhadas só as 50 melhores.', 'Only the best 50 are drawn.', '上位50件のみ表示しています。'] as Text,
   flat: ['Esta área é lisa demais para comparar. Escolha uma com mais detalhe.', 'This area is too uniform to compare. Pick one with more detail.', 'この範囲は均一すぎて比較できません。模様のある部分を選んでください。'] as Text,
   searching: ['Buscando…', 'Searching…', '検索中…'] as Text,
+  tryOn: ['Experimente:', 'Try:', '例：'] as Text,
+  seeModels: ['Veja o que as redes neurais da dissertação geram.', 'See what the dissertation’s neural networks produce.', '修士論文のニューラルネットワークの出力を見る。'] as Text,
   detectCaption: ['É busca por modelo (template matching), não uma rede neural: correlação cruzada normalizada em tons de cinza, com supressão de resultados sobrepostos. Escala da busca: 1/', 'This is template matching, not a neural network: normalized cross-correlation in grayscale, with overlapping results suppressed. Search scale: 1/', 'ニューラルネットワークではなくテンプレートマッチングです。グレースケールの正規化相互相関を計算し、重なった結果を除いています。検索時の縮尺は1/'] as Text,
 }
+/** Alvos prontos no quadro de Dead Cells. Conferidos com o OpenCV: cada um acha pelo menos três regiões. */
+export const targets: { id: string; name: Text; box: Box; threshold: number }[] = [
+  { id: 'key', name: ['Tecla', 'Key', 'キー'], box: { x: 28, y: 624, size: 48 }, threshold: 0.8 },
+  { id: 'arrow', name: ['Seta dourada', 'Golden arrow', '金色の矢印'], box: { x: 155, y: 524, size: 32 }, threshold: 0.8 },
+  { id: 'tick', name: ['Divisões da barra', 'Bar ticks', 'バーの目盛り'], box: { x: 310, y: 684, size: 16 }, threshold: 0.9 },
+]
 export type Method = 'nearest' | 'bilinear' | 'bicubic' | 'sharp'
 
 export const viewer = {
@@ -65,4 +73,4 @@ export const outputs = {
     { id: 'esrgan-depois', name: ['Real-ESRGAN, re-treinado', 'Real-ESRGAN, retrained', 'Real-ESRGAN（再学習後）'] as Text },
   ],
 }
-export const outputFile = (dataset: string, model: string) => `figures/${dataset}-${model}.webp`
+export const outputFile = (dataset: string, model: string) => `/figures/${dataset}-${model}.webp`

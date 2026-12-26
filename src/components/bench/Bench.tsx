@@ -24,7 +24,7 @@ export default function Bench() {
         {available.length > 1 && <Choice label={t(bench.frame)} value={frame.id} options={available} onChange={id => setChosen({ ...chosen, [mode]: id })} />}
       </div>
       <Experiment key={mode + frame.id} frame={frame} />
-      {mode === 'restore' && <p className="caption"><b>{t(ui.figure)} 1.</b> {t(bench.restoreCaption)}</p>}
+      {mode === 'restore' && <p className="caption"><b>{t(ui.figure)} 1.</b> {t(bench.restoreCaption)} <a href="#saidas">{t(bench.seeModels)}</a></p>}
     </section>
   )
 }

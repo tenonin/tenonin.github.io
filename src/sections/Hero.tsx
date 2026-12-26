@@ -9,10 +9,10 @@ export default function Hero() {
   return (
     <>
       <section className="hero">
-        <h1>Lucas Andrade Tenório</h1>
+        <h1>{ui.site}</h1>
         <p className="role">{t(ui.role)}</p>
         <dl className="roles">{ui.roles.map(r => <div key={r.h[0]}><dt>{t(r.h)}</dt><dd>{t(r.p)}</dd></div>)}</dl>
-        <p className="links"><a href="#tese">{t(ui.thesis)}</a><a href="#proj">{t(ui.projTitle)}</a>{contact.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}<a href={'mailto:' + contact.email}>E-mail</a></p>
+        <p className="links"><a href="#tese">{t(ui.thesis)}</a>{contact.links.map(l => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)}<a href={'mailto:' + contact.email}>E-mail</a></p>
       </section>
       <Bench />
     </>

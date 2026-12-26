@@ -15,6 +15,8 @@ As dependências apontam sempre para baixo: seções usam componentes, e ambos l
 | `src/i18n/` | Escolha do idioma, tradução e contexto do React |
 | `tests/` | Testes dos algoritmos (comparados com o OpenCV), do conteúdo e do idioma |
 
+Cada idioma tem sua página (`/pt/`, `/en/`, `/ja/`), gerada no build por `vite.config.ts` com título, descrição e prévia de link próprios. A raiz abre no idioma do visitante.
+
 Para mudar um texto, edite `src/content/`. Cada texto é `[português, inglês, japonês]`.
 
 ## Comandos

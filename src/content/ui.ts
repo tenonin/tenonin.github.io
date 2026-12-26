@@ -5,9 +5,11 @@ export const ui = {
   role: ['Pesquisador em visão computacional e engenheiro de software', 'Computer vision researcher and software engineer', 'コンピュータビジョン研究者・ソフトウェアエンジニア'] as Text,
   description: ['Lucas Andrade Tenório, pesquisador em visão computacional e engenheiro de software: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.', 'Lucas Andrade Tenório, computer vision researcher and software engineer: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.', 'コンピュータビジョン研究者・ソフトウェアエンジニア、Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。'] as Text,
   roles: [
-    { h: ['Pesquisa', 'Research', '研究'], p: ['Pesquiso visão computacional no CESAR, em monitoramento de motoristas. No mestrado, estudei como treinar super-resolução para jogos, área em que a indústria não abre dados nem redes.', 'I research computer vision at CESAR, on driver monitoring. In my master’s I studied how to train super-resolution for games, a field where the industry shares neither data nor networks.', 'CESARでコンピュータビジョン（ドライバーモニタリング）を研究。修士課程では、業界がデータもネットワークも公開しない中で、ゲーム向け超解像モデルの学習方法を研究しました。'] },
-    { h: ['Engenharia de software', 'Software engineering', 'ソフトウェアエンジニアリング'], p: ['Levo modelos até a produção: APIs e backends, filas de treino em GPU, Docker, implantação automatizada e testes. Liderei um sistema de análise de documentos de ponta a ponta.', 'I take models to production: APIs and backends, GPU training queues, Docker, automated deployment and testing. I led an end-to-end document analysis system.', 'モデルを本番環境まで届けます。API・バックエンド、GPU学習キュー、Docker、デプロイの自動化とテストに対応。文書解析システムの開発を一貫して主導しました。'] },
+    { h: ['Pesquisa', 'Research', '研究'], p: ['Visão computacional no CESAR, para monitorar motoristas, e mestrado em super-resolução para jogos.', 'Computer vision at CESAR, for driver monitoring, and a master’s on super-resolution for games.', 'CESARでドライバーモニタリングのための画像認識を研究。修士研究はゲーム向け超解像。'] },
+    { h: ['Engenharia de software', 'Software engineering', 'ソフトウェアエンジニアリング'], p: ['Levo modelos à produção, da API à implantação. Reduzi em 76% o tempo do aumento de dados de um OCR, com a mesma qualidade.', 'I take models to production, from API to deployment. I cut an OCR’s data augmentation time by 76% at the same quality.', 'APIからデプロイまで、モデルを本番環境へ。OCRのデータ拡張の処理時間を、品質を保ったまま76%短縮。'] },
   ] as { h: Text; p: Text }[],
+  site: 'Lucas Andrade Tenório',
+  more: ['Mais atividades', 'More', 'その他の業務'] as Text,
   thesis: ['Dissertação', 'Dissertation', '修士論文'] as Text,
   figure: ['Figura', 'Figure', '図'] as Text,
   asks: ['Pergunta', 'Question', '問い'] as Text,

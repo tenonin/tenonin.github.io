@@ -10,9 +10,9 @@ export const languages: { id: Lang; label: string; html: string }[] = [
 
 export const isLang = (value: unknown): value is Lang => languages.some(l => l.id === value)
 
-/** Prioridade: endereço (?lang=), última escolha, idioma do navegador, inglês. */
-export function pickLanguage(search: string, saved: string | null, browser: string): Lang {
-  const candidates = [new URLSearchParams(search).get('lang'), saved, browser.slice(0, 2)]
+/** Prioridade: pasta do endereço (/en/), ?lang=, última escolha, idioma do navegador, inglês. */
+export function pickLanguage(path: string, search: string, saved: string | null, browser: string): Lang {
+  const candidates = [path.split('/')[1], new URLSearchParams(search).get('lang'), saved, browser.slice(0, 2)]
   return candidates.find(isLang) ?? 'en'
 }
 

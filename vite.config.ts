@@ -1,5 +1,9 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { ui } from './src/content/ui'
+import { languages, translate, type Lang } from './src/i18n/languages'
 
 // O navegador só aceita código, estilos, mídia e conexões do próprio site.
 // Fica fora do modo dev, porque a recarga automática do Vite usa scripts embutidos.
@@ -25,4 +29,36 @@ const contentSecurityPolicy: Plugin = {
   ],
 }
 
-export default defineConfig({ base: './', plugins: [react(), contentSecurityPolicy] })
+const origin = 'https://tenonin.github.io'
+
+/** Título, descrição e prévia de links no idioma da página. */
+function head(lang: Lang) {
+  const title = `${ui.site} | ${translate(ui.role, lang)}`, description = translate(ui.description, lang)
+  return [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}">`,
+    `<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website">`,
+    `<meta property="og:url" content="${origin}/${lang}/"><meta property="og:image" content="${origin}/og-${lang}.png"><meta name="twitter:card" content="summary_large_image">`,
+    `<link rel="canonical" href="${origin}/${lang}/"><link rel="alternate" hreflang="x-default" href="${origin}/">`,
+    ...languages.map(l => `<link rel="alternate" hreflang="${l.html}" href="${origin}/${l.id}/">`),
+  ].join('\n')
+}
+const localize = (html: string, lang: Lang) => html
+  .replace('<!--head-->', head(lang))
+  .replace(/<html lang="[^"]*">/, `<html lang="${languages.find(l => l.id === lang)!.html}">`)
+
+/** Gera /pt/, /en/ e /ja/. A raiz fica em português e o código troca para o idioma do visitante. */
+const languagePages: Plugin = {
+  name: 'language-pages',
+  transformIndexHtml: { order: 'pre', handler: (html, { server }) => server ? localize(html, 'pt') : html },
+  async writeBundle({ dir }) {
+    const root = join(dir!, 'index.html'), html = await readFile(root, 'utf8')
+    for (const { id } of languages) {
+      await mkdir(join(dir!, id), { recursive: true })
+      await writeFile(join(dir!, id, 'index.html'), localize(html, id))
+    }
+    await writeFile(root, localize(html, 'pt'))
+  },
+}
+
+export default defineConfig({ plugins: [react(), contentSecurityPolicy, languagePages] })

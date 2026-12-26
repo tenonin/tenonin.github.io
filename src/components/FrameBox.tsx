@@ -3,7 +3,7 @@ import { bench } from '../content/bench'
 import { useLanguage } from '../i18n/LanguageProvider'
 import { moveBox, type Box } from '../vision/image'
 
-type Props = { src: string; alt: string; width: number; height: number; box: Box; onBox: (box: Box) => void; children?: ReactNode }
+type Props = { src?: string; alt: string; width: number; height: number; box: Box; onBox: (box: Box) => void; children?: ReactNode }
 
 const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
 
