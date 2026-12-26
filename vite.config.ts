@@ -47,6 +47,14 @@ const localize = (html: string, lang: Lang) => html
   .replace('<!--head-->', head(lang))
   .replace(/<html lang="[^"]*">/, `<html lang="${languages.find(l => l.id === lang)!.html}">`)
 
+/** Pede a fonte principal logo no início, para o texto não mudar de tamanho depois. */
+const preloadFont: Plugin = {
+  name: 'preload-font',
+  apply: 'build',
+  transformIndexHtml: { order: 'post', handler: (_, { bundle }) => Object.keys(bundle ?? {}).filter(f => /archivo-latin-wdth.*\.woff2$/.test(f))
+    .map(f => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' }, injectTo: 'head' as const })) },
+}
+
 /** Gera /pt/, /en/ e /ja/. A raiz fica em português e o código troca para o idioma do visitante. */
 const languagePages: Plugin = {
   name: 'language-pages',
@@ -61,4 +69,4 @@ const languagePages: Plugin = {
   },
 }
 
-export default defineConfig({ plugins: [react(), contentSecurityPolicy, languagePages] })
+export default defineConfig({ plugins: [react(), contentSecurityPolicy, preloadFont, languagePages] })

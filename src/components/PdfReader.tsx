@@ -4,6 +4,9 @@ import { useLanguage } from '../i18n/LanguageProvider'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 
+/** Com 1,4 e as margens cortadas, o texto ocupa toda a largura de um celular. */
+const zooms = [1, 1.4, 2]
+
 export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
   const { t } = useLanguage()
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), text = useRef<HTMLDivElement>(null)
@@ -11,6 +14,7 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
   const [n, setN] = useState(start)
   const [draft, setDraft] = useState<string | null>(null)
   const [w, setW] = useState(0)
+  const [zoom, setZoom] = useState(() => innerWidth < 600 ? 1 : 0)
   const [err, setErr] = useState(false)
   useEffect(() => {
     let off = false
@@ -18,7 +22,8 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
       try {
         const lib = await import('pdfjs-dist')
         lib.GlobalWorkerOptions.workerSrc = workerUrl
-        const d = await lib.getDocument({ url: new URL(doc.file, document.baseURI).href }).promise
+        // Baixa só os trechos do arquivo que a página aberta precisa.
+        const d = await lib.getDocument({ url: doc.file, disableAutoFetch: true, disableStream: true }).promise
         if (!off) setPdf(d)
       } catch { if (!off) setErr(true) }
     })()
@@ -34,9 +39,11 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
     let task: { cancel(): void; promise: Promise<unknown> } | null = null, words: { cancel(): void } | null = null, off = false
     pdf.getPage(n).then(async p => {
       if (off) return
-      const base = p.getViewport({ scale: 1 }), css = Math.min(w, 820), dpr = Math.min(devicePixelRatio || 1, 2)
+      const base = p.getViewport({ scale: 1 }), css = Math.min(w, 820) * zooms[zoom], dpr = Math.min(devicePixelRatio || 1, 2)
       const vp = p.getViewport({ scale: (css / base.width) * dpr }), c = cv.current!
       c.width = vp.width; c.height = vp.height; c.style.width = css + 'px'
+      const view = box.current!
+      view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2
       const { TextLayer } = await import('pdfjs-dist'), layer = text.current!
       if (off) return
       layer.replaceChildren()
@@ -48,7 +55,7 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
       job.promise.catch((e: Error) => { if (e?.name !== 'RenderingCancelledException') setErr(true) })
     }).catch(() => setErr(true))
     return () => { off = true; task?.cancel(); words?.cancel() }
-  }, [pdf, n, w])
+  }, [pdf, n, w, zoom])
   const total = pdf?.numPages ?? 0
   const go = (k: number) => setN(Math.min(Math.max(k, 1), total || 1))
   // O número digitado só vale ao confirmar: assim dá para apagar o campo e escrever outro.
@@ -58,11 +65,13 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
       <div className="reader-bar">
         <button onClick={() => go(n - 1)} disabled={n <= 1} aria-label={t(r.prev)}>←</button>
         <label>{t(r.page)} <input type="number" min={1} max={total || 1} value={draft ?? n} onChange={e => setDraft(e.target.value)} onBlur={commit} onKeyDown={e => { if (e.key === 'Enter') commit() }} /> / {total || '–'}</label>
+        <button onClick={() => go(n + 1)} disabled={!total || n >= total} aria-label={t(r.next)}>→</button>
         <select aria-label={t(r.jump)} value="" onChange={e => go(+e.target.value)}>
           <option value="" disabled>{t(r.jump)}…</option>
           {doc.outline.map(o => <option key={o.page} value={o.page}>{t(o.t)}, {o.page}</option>)}
         </select>
-        <button onClick={() => go(n + 1)} disabled={!total || n >= total} aria-label={t(r.next)}>→</button>
+        <button onClick={() => setZoom(zoom - 1)} disabled={!zoom} aria-label={t(r.zoomOut)}>−</button>
+        <button onClick={() => setZoom(zoom + 1)} disabled={zoom === zooms.length - 1} aria-label={t(r.zoomIn)}>+</button>
       </div>
       <p className="sr" role="status">{total ? `${t(r.page)} ${n} / ${total}` : ''}</p>
       <div className="reader-page" ref={box}>

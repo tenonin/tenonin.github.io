@@ -51,7 +51,7 @@ export default function Detect({ frame }: { frame: Frame }) {
     <div className="bench-body">
       <div>
         <p className="help">{t(bench.detectHelp)}</p>
-        <p className="targets">{t(bench.tryOn)} {targets.map(o => <button key={o.id} onClick={() => { setBox(o.box); setThreshold(o.threshold) }}>{t(o.name)}</button>)}</p>
+        <p className="targets">{t(bench.tryOn)} {targets.map(o => <button key={o.id} aria-pressed={o.box === box} onClick={() => { setBox(o.box); setThreshold(o.threshold) }}>{t(o.name)}</button>)}</p>
         <FrameBox src={frame.src} alt={frame.name} width={width} height={height} box={box} onBox={setBox}>
           {shown.slice(1).map(m => (
             <span className="match" key={`${m.x},${m.y}`} aria-hidden="true" style={{ left: percent(m.x, width), top: percent(m.y, height), width: percent(m.size, width), height: percent(m.size, height) }}><b>{number(m.score)}</b></span>))}

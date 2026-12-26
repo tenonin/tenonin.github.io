@@ -9,7 +9,7 @@ export default function PsnrChart({ figure }: { figure: number }) {
   const f = (v: number) => v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   const x = (i: number) => 50 + i * 145, y = (v: number) => 210 - ((v - 15) / 20) * 190
   return (
-    <figure className="chart narrow">
+    <figure className="chart">
       <figcaption><b>{t(ui.figure)} {figure}.</b> {t(research.chart2)}</figcaption>
       <ul className="legend">{research.methods.map((m, i) => <li key={i}><i className={`k${i}`} />{t(m)}</li>)}</ul>
       <svg viewBox="0 0 400 240" aria-hidden="true" onPointerLeave={() => setHot(null)}>
