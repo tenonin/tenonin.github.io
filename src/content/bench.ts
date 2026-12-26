@@ -30,7 +30,7 @@ export const bench = {
     sharp: ['Bicúbico + nitidez', 'Bicubic + sharpening', 'バイキュービック＋鮮鋭化'],
   } as Record<Method, Text>,
   psnr: ['PSNR nesta área', 'PSNR in this area', 'この範囲のPSNR'] as Text,
-  restoreCaption: ['São métodos clássicos, sem rede neural: a linha de base que um modelo de super-resolução precisa vencer. PSNR mais alto significa mais próximo do original. A redução usa bicúbico sem filtro anti-aliasing, como no OpenCV, e por isso o bilinear às vezes pontua mais. Quadro do dataset SRGame.', 'These are classic methods with no neural network: the baseline a super-resolution model has to beat. Higher PSNR means closer to the original. The reduction uses bicubic without an anti-aliasing filter, as OpenCV does, so bilinear sometimes scores higher. Frame from the SRGame dataset.', 'ニューラルネットワークを使わない古典的な手法で、超解像モデルが超えるべき基準です。PSNRが高いほど元画像に近くなります。縮小にはOpenCVと同じくアンチエイリアスなしのバイキュービックを使うため、バイリニアの値が上回ることもあります。画像はSRGameデータセットより。'] as Text,
+  restoreCaption: ['São métodos clássicos, sem rede neural: a linha de base que um modelo de super-resolução precisa vencer. PSNR mais alto significa mais próximo do original. A redução usa bicúbico sem filtro anti-aliasing, como no OpenCV, e por isso o bilinear às vezes pontua mais. Quadros do SRGame: o de Skyrim vem do Atronach Detector (eccLykta) e o de Dead Cells, de voluntários.', 'These are classic methods with no neural network: the baseline a super-resolution model has to beat. Higher PSNR means closer to the original. The reduction uses bicubic without an anti-aliasing filter, as OpenCV does, so bilinear sometimes scores higher. Frames from SRGame: Skyrim comes from Atronach Detector (eccLykta) and Dead Cells from volunteers.', 'ニューラルネットワークを使わない古典的な手法で、超解像モデルが超えるべき基準です。PSNRが高いほど元画像に近くなります。縮小にはOpenCVと同じくアンチエイリアスなしのバイキュービックを使うため、バイリニアの値が上回ることもあります。画像はSRGameより。SkyrimはAtronach Detector（eccLykta）、Dead Cellsは有志の提供によるものです。'] as Text,
   detectHelp: ['Coloque o quadrado sobre algo que se repete. A busca procura regiões parecidas no quadro inteiro.', 'Place the square over something that repeats. The search looks for similar regions across the whole frame.', '画像内で繰り返し現れるものに枠を合わせてください。フレーム全体から似た領域を探します。'] as Text,
   threshold: ['Limiar de semelhança', 'Similarity threshold', '類似度のしきい値'] as Text,
   response: ['Mapa de semelhança', 'Similarity map', '類似度マップ'] as Text,
@@ -59,10 +59,10 @@ export const outputs = {
     { id: 'gameir', name: 'GameIR', width: 1920, height: 1440, box: { x: 640, y: 440, size: 480 } },
   ],
   models: [
-    { id: 'hat-antes', name: ['HAT, pré-treinado', 'HAT, pretrained', 'HAT（事前学習のみ）'] as Text },
-    { id: 'hat-depois', name: ['HAT, re-treinado com jogos', 'HAT, retrained on games', 'HAT（ゲーム画像で再学習）'] as Text },
-    { id: 'esrgan-antes', name: ['Real-ESRGAN, pré-treinado', 'Real-ESRGAN, pretrained', 'Real-ESRGAN（事前学習のみ）'] as Text },
-    { id: 'esrgan-depois', name: ['Real-ESRGAN, re-treinado com jogos', 'Real-ESRGAN, retrained on games', 'Real-ESRGAN（ゲーム画像で再学習）'] as Text },
+    { id: 'hat-antes', name: ['HAT, pré-treinado', 'HAT, pretrained', 'HAT（再学習前）'] as Text },
+    { id: 'hat-depois', name: ['HAT, re-treinado', 'HAT, retrained', 'HAT（再学習後）'] as Text },
+    { id: 'esrgan-antes', name: ['Real-ESRGAN, pré-treinado', 'Real-ESRGAN, pretrained', 'Real-ESRGAN（再学習前）'] as Text },
+    { id: 'esrgan-depois', name: ['Real-ESRGAN, re-treinado', 'Real-ESRGAN, retrained', 'Real-ESRGAN（再学習後）'] as Text },
   ],
 }
 export const outputFile = (dataset: string, model: string) => `figures/${dataset}-${model}.webp`

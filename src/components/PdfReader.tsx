@@ -9,6 +9,7 @@ export default function PdfReader({ doc }: { doc: Doc }) {
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null)
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null)
   const [n, setN] = useState(1)
+  const [draft, setDraft] = useState<string | null>(null)
   const [w, setW] = useState(0)
   const [err, setErr] = useState(false)
   useEffect(() => {
@@ -42,11 +43,13 @@ export default function PdfReader({ doc }: { doc: Doc }) {
   }, [pdf, n, w])
   const total = pdf?.numPages ?? 0
   const go = (k: number) => setN(Math.min(Math.max(k, 1), total || 1))
+  // O número digitado só vale ao confirmar: assim dá para apagar o campo e escrever outro.
+  const commit = () => { if (draft) go(Math.round(+draft)); setDraft(null) }
   return (
     <div className="reader">
       <div className="reader-bar">
         <button onClick={() => go(n - 1)} disabled={n <= 1} aria-label={t(r.prev)}>←</button>
-        <label>{t(r.page)} <input type="number" min={1} max={total || 1} value={n} onChange={e => go(+e.target.value || 1)} /> / {total || '–'}</label>
+        <label>{t(r.page)} <input type="number" min={1} max={total || 1} value={draft ?? n} onChange={e => setDraft(e.target.value)} onBlur={commit} onKeyDown={e => { if (e.key === 'Enter') commit() }} /> / {total || '–'}</label>
         <button onClick={() => go(n + 1)} disabled={!total || n >= total} aria-label={t(r.next)}>→</button>
       </div>
       <div className="reader-page" ref={box}>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { ui } from './content/ui'
 import { LanguageProvider, useLanguage } from './i18n/LanguageProvider'
 import Background from './sections/Background'
@@ -10,6 +11,11 @@ import Research from './sections/Research'
 
 function Page() {
   const { t } = useLanguage()
+  // A página é montada depois que o navegador procura a âncora do endereço, então a rolagem inicial é feita aqui.
+  useEffect(() => {
+    const target = location.hash && document.getElementById(location.hash.slice(1))
+    if (target) document.fonts.ready.then(() => target.scrollIntoView({ behavior: 'instant' }))
+  }, [])
   return (
     <>
       <a className="skip" href="#main">{t(ui.skip)}</a>
