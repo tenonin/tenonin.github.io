@@ -7,11 +7,21 @@ import { useLanguage } from '../i18n/LanguageProvider'
 export default function Projects() {
   const { t } = useLanguage()
   return (
-    <section id="proj" className="split"><h2>{t(ui.projTitle)}</h2>
+    <section id="proj" className="split">
+      <h2>{t(ui.projTitle)}</h2>
       <div>
         <h3 className="minor">{t(ui.repos)}</h3>
-        <ul className="others">{others.map(o => <li key={o.name}><ExternalLink href={o.url}>{o.name}</ExternalLink><span>{t(o.text)}</span></li>)}</ul>
-        {projects.map(p => <ProjectEntry key={p.id} project={p} />)}
+        <ul className="others">
+          {others.map(o => (
+            <li key={o.name}>
+              <ExternalLink href={o.url}>{o.name}</ExternalLink>
+              <span>{t(o.text)}</span>
+            </li>
+          ))}
+        </ul>
+        {projects.map(p => (
+          <ProjectEntry key={p.id} project={p} />
+        ))}
       </div>
     </section>
   )

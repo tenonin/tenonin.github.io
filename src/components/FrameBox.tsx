@@ -3,9 +3,22 @@ import { bench } from '../content/bench'
 import { useLanguage } from '../i18n/LanguageProvider'
 import { moveBox, type Box } from '../vision/image'
 
-type Props = { src?: string; alt: string; width: number; height: number; box: Box; onBox: (box: Box) => void; children?: ReactNode }
+type Props = {
+  src?: string
+  alt: string
+  width: number
+  height: number
+  box: Box
+  onBox: (box: Box) => void
+  children?: ReactNode
+}
 
-const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+const arrows: Record<string, [number, number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+}
 
 /** Imagem com uma área quadrada que se move com mouse, toque ou teclado. */
 export default function FrameBox({ src, alt, width, height, box, onBox, children }: Props) {
@@ -17,7 +30,7 @@ export default function FrameBox({ src, alt, width, height, box, onBox, children
 
   const locate = (e: { clientX: number; clientY: number }) => {
     const r = root.current!.getBoundingClientRect()
-    return { x: (e.clientX - r.left) / r.width * width, y: (e.clientY - r.top) / r.height * height }
+    return { x: ((e.clientX - r.left) / r.width) * width, y: ((e.clientY - r.top) / r.height) * height }
   }
   const move = (x: number, y: number) => onBox(moveBox(box, x, y, width, height))
   const center = (p: { x: number; y: number }) => move(p.x - box.size / 2, p.y - box.size / 2)
@@ -45,16 +58,43 @@ export default function FrameBox({ src, alt, width, height, box, onBox, children
     const by = Math.round(width / (e.shiftKey ? 20 : 170))
     move(box.x + step[0] * by, box.y + step[1] * by)
   }
-  const percent = (value: number, of: number) => `${value / of * 100}%`
+  const percent = (value: number, of: number) => `${(value / of) * 100}%`
   return (
-    <div className="frame" ref={root} style={{ aspectRatio: `${width} / ${height}` }}
-      onPointerDown={down} onPointerMove={drag} onPointerUp={() => { grab.current = null }} onPointerCancel={() => { grab.current = null }}
-      onClick={e => { if (!dragged.current) center(locate(e)) }}>
+    <div
+      className="frame"
+      ref={root}
+      style={{ aspectRatio: `${width} / ${height}` }}
+      onPointerDown={down}
+      onPointerMove={drag}
+      onPointerUp={() => {
+        grab.current = null
+      }}
+      onPointerCancel={() => {
+        grab.current = null
+      }}
+      onClick={e => {
+        if (!dragged.current) center(locate(e))
+      }}
+    >
       <img src={src} alt={alt} width={width} height={height} draggable={false} />
       {children}
-      <div className="selection" tabIndex={0} role="application" aria-label={`${t(bench.box)}: x ${box.x}, y ${box.y}`} aria-describedby={help} onKeyDown={key}
-        style={{ left: percent(box.x, width), top: percent(box.y, height), width: percent(box.size, width), height: percent(box.size, height) }} />
-      <span className="sr" id={help}>{t(bench.boxHelp)}</span>
+      <div
+        className="selection"
+        tabIndex={0}
+        role="application"
+        aria-label={`${t(bench.box)}: x ${box.x}, y ${box.y}`}
+        aria-describedby={help}
+        onKeyDown={key}
+        style={{
+          left: percent(box.x, width),
+          top: percent(box.y, height),
+          width: percent(box.size, width),
+          height: percent(box.size, height),
+        }}
+      />
+      <span className="sr" id={help}>
+        {t(bench.boxHelp)}
+      </span>
     </div>
   )
 }

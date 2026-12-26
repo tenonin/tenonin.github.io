@@ -17,20 +17,26 @@ function walk(value: unknown, visit: (key: string, value: unknown) => void, key 
 describe('conteúdo', () => {
   it('não tem tradução vazia', () => {
     const empty: string[] = []
-    walk(all, (key, v) => { if (typeof v === 'string' && !v.trim()) empty.push(key) })
+    walk(all, (key, v) => {
+      if (typeof v === 'string' && !v.trim()) empty.push(key)
+    })
     expect(empty).toEqual([])
   })
   it('só usa links https', () => {
     const bad: unknown[] = []
-    walk(all, (key, v) => { if (key === 'url' && !String(v).startsWith('https://')) bad.push(v) })
+    walk(all, (key, v) => {
+      if (key === 'url' && !String(v).startsWith('https://')) bad.push(v)
+    })
     expect(bad).toEqual([])
   })
   it('tem todos os vídeos, capas, imagens e documentos citados', () => {
     const files = [
-      ...projects.projects.flatMap(p => p.video ? [`/media/${p.video}.mp4`, `/media/${p.video}.webp`] : []),
+      ...projects.projects.flatMap(p => (p.video ? [`/media/${p.video}.mp4`, `/media/${p.video}.webp`] : [])),
       ...research.docs.map(d => d.file),
       ...bench.frames.map(f => f.src),
-      ...bench.outputs.datasets.flatMap(d => ['mapa', ...bench.outputs.models.map(m => m.id)].map(m => bench.outputFile(d.id, m))),
+      ...bench.outputs.datasets.flatMap(d =>
+        ['mapa', ...bench.outputs.models.map(m => m.id)].map(m => bench.outputFile(d.id, m)),
+      ),
     ]
     expect(files.filter(f => !existsSync(`public${f}`))).toEqual([])
   })

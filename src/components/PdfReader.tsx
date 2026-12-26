@@ -9,12 +9,14 @@ const zooms = [1, 1.4, 2]
 
 export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
   const { t } = useLanguage()
-  const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), text = useRef<HTMLDivElement>(null)
+  const cv = useRef<HTMLCanvasElement>(null),
+    box = useRef<HTMLDivElement>(null),
+    text = useRef<HTMLDivElement>(null)
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null)
   const [n, setN] = useState(start)
   const [draft, setDraft] = useState<string | null>(null)
   const [w, setW] = useState(0)
-  const [zoom, setZoom] = useState(() => innerWidth < 600 ? 1 : 0)
+  const [zoom, setZoom] = useState(() => (innerWidth < 600 ? 1 : 0))
   const [err, setErr] = useState(false)
   useEffect(() => {
     let off = false
@@ -25,60 +27,128 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
         // Baixa só os trechos do arquivo que a página aberta precisa.
         const d = await lib.getDocument({ url: doc.file, disableAutoFetch: true, disableStream: true }).promise
         if (!off) setPdf(d)
-      } catch { if (!off) setErr(true) }
+      } catch {
+        if (!off) setErr(true)
+      }
     })()
-    return () => { off = true }
+    return () => {
+      off = true
+    }
   }, [doc])
   useEffect(() => {
-    const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width))); ro.observe(box.current!)
+    const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)))
+    ro.observe(box.current!)
     return () => ro.disconnect()
   }, [])
   /** Desenha a página e, por cima, o texto invisível que permite selecionar e ouvir com leitor de tela. */
   useEffect(() => {
     if (!pdf || !w || !cv.current) return
-    let task: { cancel(): void; promise: Promise<unknown> } | null = null, words: { cancel(): void } | null = null, off = false
-    pdf.getPage(n).then(async p => {
-      if (off) return
-      const base = p.getViewport({ scale: 1 }), css = Math.min(w, 820) * zooms[zoom], dpr = Math.min(devicePixelRatio || 1, 2)
-      const vp = p.getViewport({ scale: (css / base.width) * dpr }), c = cv.current!
-      c.width = vp.width; c.height = vp.height; c.style.width = css + 'px'
-      const view = box.current!
-      view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2
-      const { TextLayer } = await import('pdfjs-dist'), layer = text.current!
-      if (off) return
-      layer.replaceChildren()
-      layer.style.setProperty('--total-scale-factor', String(css / base.width))
-      const content = new TextLayer({ textContentSource: p.streamTextContent(), container: layer, viewport: p.getViewport({ scale: css / base.width }) })
-      words = content
-      content.render().catch(() => { /* cancelado ao trocar de página */ })
-      const job = p.render({ canvas: c, viewport: vp }); task = job
-      job.promise.catch((e: Error) => { if (e?.name !== 'RenderingCancelledException') setErr(true) })
-    }).catch(() => setErr(true))
-    return () => { off = true; task?.cancel(); words?.cancel() }
+    let task: { cancel(): void; promise: Promise<unknown> } | null = null,
+      words: { cancel(): void } | null = null,
+      off = false
+    pdf
+      .getPage(n)
+      .then(async p => {
+        if (off) return
+        const base = p.getViewport({ scale: 1 }),
+          css = Math.min(w, 820) * zooms[zoom],
+          dpr = Math.min(devicePixelRatio || 1, 2)
+        const vp = p.getViewport({ scale: (css / base.width) * dpr }),
+          c = cv.current!
+        c.width = vp.width
+        c.height = vp.height
+        c.style.width = css + 'px'
+        const view = box.current!
+        view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2
+        const { TextLayer } = await import('pdfjs-dist'),
+          layer = text.current!
+        if (off) return
+        layer.replaceChildren()
+        layer.style.setProperty('--total-scale-factor', String(css / base.width))
+        const content = new TextLayer({
+          textContentSource: p.streamTextContent(),
+          container: layer,
+          viewport: p.getViewport({ scale: css / base.width }),
+        })
+        words = content
+        content.render().catch(() => {
+          /* cancelado ao trocar de página */
+        })
+        const job = p.render({ canvas: c, viewport: vp })
+        task = job
+        job.promise.catch((e: Error) => {
+          if (e?.name !== 'RenderingCancelledException') setErr(true)
+        })
+      })
+      .catch(() => setErr(true))
+    return () => {
+      off = true
+      task?.cancel()
+      words?.cancel()
+    }
   }, [pdf, n, w, zoom])
   const total = pdf?.numPages ?? 0
   const go = (k: number) => setN(Math.min(Math.max(k, 1), total || 1))
   // O número digitado só vale ao confirmar: assim dá para apagar o campo e escrever outro.
-  const commit = () => { if (draft) go(Math.round(+draft)); setDraft(null) }
+  const commit = () => {
+    if (draft) go(Math.round(+draft))
+    setDraft(null)
+  }
   return (
     <div className="reader">
       <div className="reader-bar">
-        <button onClick={() => go(n - 1)} disabled={n <= 1} aria-label={t(r.prev)}>←</button>
-        <label>{t(r.page)} <input type="number" min={1} max={total || 1} value={draft ?? n} onChange={e => setDraft(e.target.value)} onBlur={commit} onKeyDown={e => { if (e.key === 'Enter') commit() }} /> / {total || '–'}</label>
-        <button onClick={() => go(n + 1)} disabled={!total || n >= total} aria-label={t(r.next)}>→</button>
+        <button onClick={() => go(n - 1)} disabled={n <= 1} aria-label={t(r.prev)}>
+          ←
+        </button>
+        <label>
+          {t(r.page)}{' '}
+          <input
+            type="number"
+            min={1}
+            max={total || 1}
+            value={draft ?? n}
+            onChange={e => setDraft(e.target.value)}
+            onBlur={commit}
+            onKeyDown={e => {
+              if (e.key === 'Enter') commit()
+            }}
+          />{' '}
+          / {total || '–'}
+        </label>
+        <button onClick={() => go(n + 1)} disabled={!total || n >= total} aria-label={t(r.next)}>
+          →
+        </button>
         <select aria-label={t(r.jump)} value="" onChange={e => go(+e.target.value)}>
-          <option value="" disabled>{t(r.jump)}…</option>
-          {doc.outline.map(o => <option key={o.page} value={o.page}>{t(o.t)}, {o.page}</option>)}
+          <option value="" disabled>
+            {t(r.jump)}…
+          </option>
+          {doc.outline.map(o => (
+            <option key={o.page} value={o.page}>
+              {t(o.t)}, {o.page}
+            </option>
+          ))}
         </select>
-        <button onClick={() => setZoom(zoom - 1)} disabled={!zoom} aria-label={t(r.zoomOut)}>−</button>
-        <button onClick={() => setZoom(zoom + 1)} disabled={zoom === zooms.length - 1} aria-label={t(r.zoomIn)}>+</button>
+        <button onClick={() => setZoom(zoom - 1)} disabled={!zoom} aria-label={t(r.zoomOut)}>
+          −
+        </button>
+        <button onClick={() => setZoom(zoom + 1)} disabled={zoom === zooms.length - 1} aria-label={t(r.zoomIn)}>
+          +
+        </button>
       </div>
-      <p className="sr" role="status">{total ? `${t(r.page)} ${n} / ${total}` : ''}</p>
-      <div className="reader-page" ref={box}>
+      <p className="sr" role="status">
+        {total ? `${t(r.page)} ${n} / ${total}` : ''}
+      </p>
+      <div className="reader-page" ref={box} tabIndex={0} role="region" aria-label={doc.title}>
         {err ? <p>{t(r.error)}</p> : !pdf && <p>{t(r.loading)}</p>}
         <div className="sheet" hidden={!pdf || err}>
           <canvas ref={cv} aria-hidden="true" />
-          <div className="textLayer" ref={text} role="document" aria-label={`${t(r.page)} ${n}`} lang={n === doc.abstractPage ? 'en' : 'pt-BR'} />
+          <div
+            className="textLayer"
+            ref={text}
+            role="document"
+            aria-label={`${t(r.page)} ${n}`}
+            lang={n === doc.abstractPage ? 'en' : 'pt-BR'}
+          />
         </div>
       </div>
     </div>

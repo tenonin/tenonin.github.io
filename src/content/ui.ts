@@ -1,12 +1,39 @@
 import type { Text } from '../i18n/languages'
 
 export const ui = {
-  nav: { tese: ['Pesquisa', 'Research', '研究'], proj: ['Projetos', 'Projects', 'プロジェクト'], exp: ['Experiência', 'Experience', '職歴'], contato: ['Contato', 'Contact', '連絡先'] } as Record<string, Text>,
-  role: ['Pesquisador em visão computacional e engenheiro de software', 'Computer vision researcher and software engineer', 'コンピュータビジョン研究者・ソフトウェアエンジニア'] as Text,
-  description: ['Lucas Andrade Tenório, pesquisador em visão computacional e engenheiro de software: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.', 'Lucas Andrade Tenório, computer vision researcher and software engineer: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.', 'コンピュータビジョン研究者・ソフトウェアエンジニア、Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。'] as Text,
+  nav: {
+    tese: ['Pesquisa', 'Research', '研究'],
+    proj: ['Projetos', 'Projects', 'プロジェクト'],
+    exp: ['Experiência', 'Experience', '職歴'],
+    contato: ['Contato', 'Contact', '連絡先'],
+  } as Record<string, Text>,
+  role: [
+    'Pesquisador em visão computacional e engenheiro de software',
+    'Computer vision researcher and software engineer',
+    'コンピュータビジョン研究者・ソフトウェアエンジニア',
+  ] as Text,
+  description: [
+    'Lucas Andrade Tenório, pesquisador em visão computacional e engenheiro de software: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.',
+    'Lucas Andrade Tenório, computer vision researcher and software engineer: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.',
+    'コンピュータビジョン研究者・ソフトウェアエンジニア、Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。',
+  ] as Text,
   roles: [
-    { h: ['Pesquisa', 'Research', '研究'], p: ['Visão computacional no CESAR, para monitorar motoristas, e mestrado em super-resolução para jogos.', 'Computer vision at CESAR, for driver monitoring, and a master’s on super-resolution for games.', 'CESARでドライバーモニタリングのためのコンピュータビジョンを研究。修士研究はゲーム向け超解像。'] },
-    { h: ['Engenharia de software', 'Software engineering', 'ソフトウェアエンジニアリング'], p: ['Levo modelos à produção, da API à implantação. Reduzi em 76% o tempo do aumento de dados de um OCR, com a mesma qualidade.', 'I take models to production, from API to deployment. I cut the data augmentation time of an OCR pipeline by 76% at the same quality.', 'APIからデプロイまで、モデルを本番環境へ。OCRのデータ拡張の処理時間を、品質を保ったまま76%短縮。'] },
+    {
+      h: ['Pesquisa', 'Research', '研究'],
+      p: [
+        'Visão computacional no CESAR, para monitorar motoristas, e mestrado em super-resolução para jogos.',
+        'Computer vision at CESAR, for driver monitoring, and a master’s on super-resolution for games.',
+        'CESARでドライバーモニタリングのためのコンピュータビジョンを研究。修士研究はゲーム向け超解像。',
+      ],
+    },
+    {
+      h: ['Engenharia de software', 'Software engineering', 'ソフトウェアエンジニアリング'],
+      p: [
+        'Levo modelos à produção, da API à implantação. Reduzi em 76% o tempo do aumento de dados de um OCR, com a mesma qualidade.',
+        'I take models to production, from API to deployment. I cut the data augmentation time of an OCR pipeline by 76% at the same quality.',
+        'APIからデプロイまで、モデルを本番環境へ。OCRのデータ拡張の処理時間を、品質を保ったまま76%短縮。',
+      ],
+    },
   ] as { h: Text; p: Text }[],
   site: 'Lucas Andrade Tenório',
   more: ['Mais atividades', 'More', 'その他の業務'] as Text,
@@ -25,7 +52,11 @@ export const ui = {
   edu: ['Formação', 'Education', '学歴'] as Text,
   idiomas: ['Idiomas', 'Languages', '言語'] as Text,
   contact: ['Vamos conversar', 'Get in touch', 'お問い合わせ'] as Text,
-  contactText: ['Estou em Recife, Brasil. O e-mail é o melhor caminho.', 'I am based in Recife, Brazil. Email works best.', 'ブラジル・レシフェ在住です。メールでのご連絡が確実です。'] as Text,
+  contactText: [
+    'Estou em Recife, Brasil. O e-mail é o melhor caminho.',
+    'I am based in Recife, Brazil. Email works best.',
+    'ブラジル・レシフェ在住です。メールでのご連絡が確実です。',
+  ] as Text,
   langLabel: ['Idioma', 'Language', '言語'] as Text,
   skip: ['Ir para o conteúdo', 'Skip to content', '本文へ移動'] as Text,
 }

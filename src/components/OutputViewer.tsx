@@ -19,7 +19,8 @@ export default function OutputViewer() {
   const labels = [t(viewer.left), t(viewer.right)]
   const choose = (next: string) => {
     const d = outputs.datasets.find(x => x.id === next)!
-    setDataset(d); setBox(d.box)
+    setDataset(d)
+    setBox(d.box)
   }
   return (
     <figure className="viewer" id="saidas" ref={root}>
@@ -27,20 +28,57 @@ export default function OutputViewer() {
       <div className="viewer-body">
         {models.map((model, side) => (
           <div className="side" key={side}>
-            <select aria-label={labels[side]} value={model} onChange={e => setModels(models.map((m, i) => i === side ? e.target.value : m))}>
-              {outputs.models.map(m => <option key={m.id} value={m.id}>{t(m.name)}</option>)}
+            <select
+              aria-label={labels[side]}
+              value={model}
+              onChange={e => setModels(models.map((m, i) => (i === side ? e.target.value : m)))}
+            >
+              {outputs.models.map(m => (
+                <option key={m.id} value={m.id}>
+                  {t(m.name)}
+                </option>
+              ))}
             </select>
-            <div className="zoom"><img key={id + model} src={near ? outputFile(id, model) : undefined} width={width} height={height} alt={`${name}, ${t(outputs.models.find(m => m.id === model)!.name)}`}
-              style={{ width: `${width / box.size * 100}%`, transform: `translate(${-box.x / width * 100}%, ${-box.y / height * 100}%)` }} /></div>
-          </div>))}
-        <FrameBox src={near ? outputFile(id, 'mapa') : undefined} alt={name} width={width} height={height} box={box} onBox={setBox} />
+            <div className="zoom">
+              <img
+                key={id + model}
+                src={near ? outputFile(id, model) : undefined}
+                width={width}
+                height={height}
+                alt={`${name}, ${t(outputs.models.find(m => m.id === model)!.name)}`}
+                style={{
+                  width: `${(width / box.size) * 100}%`,
+                  transform: `translate(${(-box.x / width) * 100}%, ${(-box.y / height) * 100}%)`,
+                }}
+              />
+            </div>
+          </div>
+        ))}
+        <FrameBox
+          src={near ? outputFile(id, 'mapa') : undefined}
+          alt={name}
+          width={width}
+          height={height}
+          box={box}
+          onBox={setBox}
+        />
         <div className="controls">
           <p>{t(viewer.help)}</p>
           <Choice label={t(viewer.dataset)} value={id} options={outputs.datasets} onChange={choose} />
-          <Slider label={t(bench.size)} value={box.size} text={`${box.size} px`} min={160} max={800} step={40} onChange={v => setBox(resizeBox(box, v, width, height))} />
+          <Slider
+            label={t(bench.size)}
+            value={box.size}
+            text={`${box.size} px`}
+            min={160}
+            max={800}
+            step={40}
+            onChange={v => setBox(resizeBox(box, v, width, height))}
+          />
         </div>
       </div>
-      <figcaption><b>{t(ui.figure)} 2.</b> {t(viewer.caption)}</figcaption>
+      <figcaption>
+        <b>{t(ui.figure)} 2.</b> {t(viewer.caption)}
+      </figcaption>
     </figure>
   )
 }

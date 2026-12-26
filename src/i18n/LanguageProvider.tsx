@@ -5,13 +5,29 @@ import { readSaved, save } from './storage'
 type Value = { lang: Lang; locale: string; setLang: (lang: Lang) => void; t: (text: Text) => string }
 const Context = createContext<Value | null>(null)
 
-export function LanguageProvider({ title, description, children }: { title: (t: Value['t']) => string; description: Text; children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => pickLanguage(location.pathname, location.search, readSaved(), navigator.language))
-  const value = useMemo<Value>(() => ({
-    lang, setLang,
-    locale: languages.find(l => l.id === lang)!.html,
-    t: text => translate(text, lang),
-  }), [lang])
+export function LanguageProvider({
+  initial,
+  title,
+  description,
+  children,
+}: {
+  initial?: Lang
+  title: (t: Value['t']) => string
+  description: Text
+  children: ReactNode
+}) {
+  const [lang, setLang] = useState<Lang>(
+    () => initial ?? pickLanguage(location.pathname, location.search, readSaved(), navigator.language),
+  )
+  const value = useMemo<Value>(
+    () => ({
+      lang,
+      setLang,
+      locale: languages.find(l => l.id === lang)!.html,
+      t: text => translate(text, lang),
+    }),
+    [lang],
+  )
 
   useEffect(() => {
     document.documentElement.lang = value.locale

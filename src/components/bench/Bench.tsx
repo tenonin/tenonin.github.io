@@ -20,11 +20,30 @@ export default function Bench() {
     <section className="bench" aria-labelledby="bench-title">
       <div className="bench-bar">
         <h2 id="bench-title">{t(bench.title)}</h2>
-        <Choice label={t(bench.mode)} value={mode} options={[{ id: 'restore', name: t(bench.restore) }, { id: 'detect', name: t(bench.detect) }]} onChange={setMode} />
-        {available.length > 1 && <Choice label={t(bench.frame)} value={frame.id} options={available} onChange={id => setChosen({ ...chosen, [mode]: id })} />}
+        <Choice
+          label={t(bench.mode)}
+          value={mode}
+          options={[
+            { id: 'restore', name: t(bench.restore) },
+            { id: 'detect', name: t(bench.detect) },
+          ]}
+          onChange={setMode}
+        />
+        {available.length > 1 && (
+          <Choice
+            label={t(bench.frame)}
+            value={frame.id}
+            options={available}
+            onChange={id => setChosen({ ...chosen, [mode]: id })}
+          />
+        )}
       </div>
       <Experiment key={mode + frame.id} frame={frame} />
-      {mode === 'restore' && <p className="caption"><b>{t(ui.figure)} 1.</b> {t(bench.restoreCaption)} <a href="#saidas">{t(bench.seeModels)}</a></p>}
+      {mode === 'restore' && (
+        <p className="caption">
+          <b>{t(ui.figure)} 1.</b> {t(bench.restoreCaption)} <a href="#saidas">{t(bench.seeModels)}</a>
+        </p>
+      )}
     </section>
   )
 }

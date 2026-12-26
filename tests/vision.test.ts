@@ -15,7 +15,8 @@ const near = (actual: number[], expected: number[], by: number) =>
   expect(Math.max(...actual.map((v, i) => Math.abs(v - expected[i])))).toBeLessThanOrEqual(by)
 
 describe('redimensionamento, comparado com o OpenCV', () => {
-  const input = fromGray(cv.input, 16), small = fromGray(cv.down, 4)
+  const input = fromGray(cv.input, 16),
+    small = fromGray(cv.down, 4)
   it('reduz 4 vezes com bicúbico', () => near(red(resize(input, 4, 4, 'bicubic')), cv.down, 1))
   it.each(['nearest', 'bilinear', 'bicubic'] as Kernel[])('amplia 4 vezes com %s', kernel => {
     const up = resize(small, 16, 16, kernel)
@@ -31,7 +32,8 @@ describe('redimensionamento, comparado com o OpenCV', () => {
 
 describe('métricas', () => {
   it('dá PSNR infinito para imagens iguais e o valor conhecido para erro constante', () => {
-    const a = fromGray(Array(256).fill(100), 16), b = fromGray(Array(256).fill(110), 16)
+    const a = fromGray(Array(256).fill(100), 16),
+      b = fromGray(Array(256).fill(110), 16)
     expect(psnr(a, a)).toBe(Infinity)
     expect(psnr(a, b)).toBeCloseTo(28.13, 2)
   })
@@ -54,12 +56,18 @@ describe('busca por modelo', () => {
   })
   it('encontra cópias do modelo', () => {
     const data = new Float32Array(32 * 16)
-    for (const x0 of [2, 20]) for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) data[(y + 6) * 32 + x0 + x] = ((x * 7 + y * 13) % 11) * 20
+    for (const x0 of [2, 20])
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) data[(y + 6) * 32 + x0 + x] = ((x * 7 + y * 13) % 11) * 20
     const found = detect(correlateRect({ width: 32, height: 16, data }, 2, 6, 5, 5)!, 5, 0.99)
-    expect(found.map(m => [m.x, m.y]).sort((a, b) => a[0] - b[0])).toEqual([[2, 6], [20, 6]])
+    expect(found.map(m => [m.x, m.y]).sort((a, b) => a[0] - b[0])).toEqual([
+      [2, 6],
+      [20, 6],
+    ])
   })
   it('mantém só o melhor de um grupo sobreposto', () => {
-    const a = { x: 0, y: 0, size: 10, score: 0.8 }, b = { x: 1, y: 1, size: 10, score: 0.9 }, c = { x: 30, y: 0, size: 10, score: 0.7 }
+    const a = { x: 0, y: 0, size: 10, score: 0.8 },
+      b = { x: 1, y: 1, size: 10, score: 0.9 },
+      c = { x: 30, y: 0, size: 10, score: 0.7 }
     expect(overlap(a, c)).toBe(0)
     expect(suppress([a, b, c])).toEqual([b, c])
   })

@@ -1,5 +1,9 @@
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/archivo/wdth.css'
 import './styles/site.css'
 import App from './App'
-createRoot(document.getElementById('root')!).render(<App />)
+
+const root = document.getElementById('root')!
+// As páginas de idioma já vêm prontas do build; a raiz do site e o modo dev começam vazios.
+if (root.hasChildNodes()) hydrateRoot(root, <App />)
+else createRoot(root).render(<App />)

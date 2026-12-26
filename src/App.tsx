@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { ui } from './content/ui'
 import { LanguageProvider, useLanguage } from './i18n/LanguageProvider'
+import type { Lang } from './i18n/languages'
 import Background from './sections/Background'
 import Contact from './sections/Contact'
 import Experience from './sections/Experience'
@@ -18,7 +19,9 @@ function Page() {
   }, [])
   return (
     <>
-      <a className="skip" href="#main">{t(ui.skip)}</a>
+      <a className="skip" href="#main">
+        {t(ui.skip)}
+      </a>
       <Header />
       <main id="main">
         <Hero />
@@ -32,6 +35,11 @@ function Page() {
   )
 }
 
-export default function App() {
-  return <LanguageProvider title={t => `${ui.site} | ${t(ui.role)}`} description={ui.description}><Page /></LanguageProvider>
+/** `lang` só é usado na geração das páginas; no navegador, o idioma vem do endereço. */
+export default function App({ lang }: { lang?: Lang }) {
+  return (
+    <LanguageProvider initial={lang} title={t => `${ui.site} | ${t(ui.role)}`} description={ui.description}>
+      <Page />
+    </LanguageProvider>
+  )
 }

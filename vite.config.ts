@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { createServer, defineConfig, type Plugin } from 'vite'
 import { ui } from './src/content/ui'
 import { languages, translate, type Lang } from './src/i18n/languages'
 
@@ -12,6 +12,8 @@ const policy = [
   "script-src 'self'",
   "worker-src 'self'",
   "style-src 'self'",
+  // Só atributos style, que o HTML gerado pelo React usa para posições; folhas embutidas seguem bloqueadas.
+  "style-src-attr 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "media-src 'self'",
@@ -33,7 +35,8 @@ const origin = 'https://tenonin.github.io'
 
 /** Título, descrição e prévia de links no idioma da página. */
 function head(lang: Lang) {
-  const title = `${ui.site} | ${translate(ui.role, lang)}`, description = translate(ui.description, lang)
+  const title = `${ui.site} | ${translate(ui.role, lang)}`,
+    description = translate(ui.description, lang)
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
@@ -43,29 +46,66 @@ function head(lang: Lang) {
     ...languages.map(l => `<link rel="alternate" hreflang="${l.html}" href="${origin}/${l.id}/">`),
   ].join('\n')
 }
-const localize = (html: string, lang: Lang) => html
-  .replace('<!--head-->', head(lang))
-  .replace(/<html lang="[^"]*">/, `<html lang="${languages.find(l => l.id === lang)!.html}">`)
+const localize = (html: string, lang: Lang) =>
+  html
+    .replace('<!--head-->', head(lang))
+    .replace(/<html lang="[^"]*">/, `<html lang="${languages.find(l => l.id === lang)!.html}">`)
 
 /** Pede a fonte principal logo no início, para o texto não mudar de tamanho depois. */
 const preloadFont: Plugin = {
   name: 'preload-font',
   apply: 'build',
-  transformIndexHtml: { order: 'post', handler: (_, { bundle }) => Object.keys(bundle ?? {}).filter(f => /archivo-latin-wdth.*\.woff2$/.test(f))
-    .map(f => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' }, injectTo: 'head' as const })) },
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_, { bundle }) =>
+      Object.keys(bundle ?? {})
+        .filter(f => /archivo-latin-wdth.*\.woff2$/.test(f))
+        .map(f => ({
+          tag: 'link',
+          attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' },
+          injectTo: 'head' as const,
+        })),
+  },
 }
 
-/** Gera /pt/, /en/ e /ja/. A raiz fica em português e o código troca para o idioma do visitante. */
+/** Desenha a página em cada idioma com o próprio React. */
+async function prerender() {
+  const server = await createServer({
+    configFile: false,
+    plugins: [react()],
+    appType: 'custom',
+    logLevel: 'error',
+    server: { middlewareMode: true, watch: null },
+  })
+  try {
+    const { render } = (await server.ssrLoadModule('/src/prerender.tsx')) as typeof import('./src/prerender')
+    return languages.map(({ id }) => ({ id, body: render(id) }))
+  } finally {
+    await server.close()
+  }
+}
+
+/** Gera /pt/, /en/ e /ja/ já com o conteúdo. A raiz fica vazia, porque o idioma depende do visitante. */
 const languagePages: Plugin = {
   name: 'language-pages',
-  transformIndexHtml: { order: 'pre', handler: (html, { server }) => server ? localize(html, 'pt') : html },
+  transformIndexHtml: { order: 'pre', handler: (html, { server }) => (server ? localize(html, 'pt') : html) },
   async writeBundle({ dir }) {
-    const root = join(dir!, 'index.html'), html = await readFile(root, 'utf8')
-    for (const { id } of languages) {
+    const root = join(dir!, 'index.html'),
+      html = await readFile(root, 'utf8')
+    for (const { id, body } of await prerender()) {
       await mkdir(join(dir!, id), { recursive: true })
-      await writeFile(join(dir!, id, 'index.html'), localize(html, id))
+      await writeFile(
+        join(dir!, id, 'index.html'),
+        localize(html, id).replace('<div id="root"></div>', () => `<div id="root">${body}</div>`),
+      )
     }
     await writeFile(root, localize(html, 'pt'))
+    const urls = languages.map(l => `<url><loc>${origin}/${l.id}/</loc></url>`).join('')
+    await writeFile(
+      join(dir!, 'sitemap.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`,
+    )
+    await writeFile(join(dir!, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
   },
 }
 

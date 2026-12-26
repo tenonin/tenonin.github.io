@@ -12,7 +12,11 @@ export function psnr(a: Pixels, b: Pixels) {
 export function errorMap(a: Pixels, b: Pixels, limit = 64): Pixels {
   const out = pixels(a.width, a.height)
   for (let i = 0; i < a.data.length; i += 4) {
-    const error = (Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2])) / 3
+    const error =
+      (Math.abs(a.data[i] - b.data[i]) +
+        Math.abs(a.data[i + 1] - b.data[i + 1]) +
+        Math.abs(a.data[i + 2] - b.data[i + 2])) /
+      3
     out.data.set(heat(error / limit), i)
   }
   return out
