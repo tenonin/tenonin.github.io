@@ -1,14 +1,17 @@
-/** O mesmo quadro em quatro resoluções, da mais grossa ao original. */
-const versions = ['skyrim-32', 'skyrim-16', 'skyrim-8', 'skyrim']
+import { useScrollLevel } from './useScrollLevel'
 
-/** Fundo da página. `level` vai de 0 (1/32 da resolução) a 3 (original); no celular aparecem faixas das quatro. */
-export default function Backdrop({ level }: { level: number }) {
+/** O mesmo quadro em cinco resoluções, de 1/32 ao original. */
+const versions = ['skyrim-32', 'skyrim-16', 'skyrim-8', 'skyrim-4', 'skyrim']
+
+/** Fundo da tela inteira, que ganha nitidez conforme a página desce. */
+export default function Backdrop() {
+  const level = useScrollLevel(versions.length)
   return (
-    <div className="backdrop" aria-hidden="true">
+    <div className="backdrop" aria-hidden="true" data-level={level}>
       {versions.map((name, i) => (
         <img
           key={name}
-          className={i === level ? 'on' : undefined}
+          className={i <= level ? 'on' : undefined}
           src={`/figures/${name}.webp`}
           alt=""
           width={1360}

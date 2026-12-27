@@ -103,28 +103,6 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    id: 'site',
-    name: 'tenonin.github.io',
-    year: '2026',
-    tags: ['React', 'TypeScript', 'Vite', 'GitHub Actions'],
-    question: [
-      'Como mostrar pesquisa em visão computacional rodando de verdade, sem servidor?',
-      'How do you show computer vision research actually running, without a server?',
-      'サーバーなしで、コンピュータビジョンの研究を実際に動かして見せるには？',
-    ],
-    method: [
-      'Os algoritmos da bancada foram escritos em TypeScript e são testados contra o OpenCV. Cada envio passa por auditoria, testes e build antes de ir ao ar, e uma política de segurança bloqueia scripts de fora.',
-      'The bench algorithms are written in TypeScript and tested against OpenCV. Every push goes through an audit, tests and a build before release, and a security policy blocks outside scripts.',
-      '実験台のアルゴリズムはTypeScriptで実装し、OpenCVの結果と照合してテスト。更新のたびに監査・テスト・ビルドを経て公開し、セキュリティポリシーで外部スクリプトを遮断しています。',
-    ],
-    mine: [
-      'Concepção, conteúdo e decisões do projeto. O código foi escrito com assistência de IA (Claude).',
-      'Concept, content and project decisions. The code was written with AI assistance (Claude).',
-      '企画、内容、方針の決定。コードはAI（Claude）の支援を受けて作成。',
-    ],
-    links: [{ t: ui.code, url: 'https://github.com/tenonin/tenonin.github.io' }],
-  },
 ]
 export const others: { name: string; url: string; text: Text }[] = [
   {

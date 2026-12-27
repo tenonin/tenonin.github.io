@@ -5,9 +5,9 @@ import { useLanguage } from '../i18n/LanguageProvider'
 export default function Background() {
   const { t } = useLanguage()
   return (
-    <section className="facts">
+    <section id="competencias" className="facts">
       <div>
-        <h2>{t(ui.skills)}</h2>
+        <h2>{t(ui.nav.competencias)}</h2>
         <dl>
           {skills.map((s, k) => (
             <div key={k}>

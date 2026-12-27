@@ -23,6 +23,7 @@ export const bench = {
     'Use the arrow keys to move the area. Hold Shift for bigger steps.',
     '矢印キーで範囲を移動します。Shiftを押すと大きく動きます。',
   ] as Text,
+  drag: ['Arraste', 'Drag', 'ドラッグ'] as Text,
   size: ['Tamanho da área', 'Area size', '範囲の大きさ'] as Text,
   restoreHelp: [
     'Arraste o quadrado amarelo ou toque na imagem. A área é reduzida 4 vezes e ampliada de volta, aqui no seu navegador.',
@@ -68,9 +69,9 @@ export const viewer = {
     '修士論文のモデルによる出力',
   ] as Text,
   help: [
-    'Escolha um jogo e dois modelos. O quadrado define a região ampliada nos dois lados.',
-    'Pick a game and two models. The square sets the region magnified on both sides.',
-    'ゲームと2つのモデルを選んでください。枠の範囲が左右に拡大表示されます。',
+    'Escolha um jogo e dois modelos. Arraste o quadrado amarelo para mudar a região ampliada nos dois lados.',
+    'Pick a game and two models. Drag the yellow square to change the region magnified on both sides.',
+    'ゲームと2つのモデルを選んでください。黄色い枠をドラッグすると、左右に拡大表示する範囲が変わります。',
   ] as Text,
   dataset: ['Imagem', 'Image', '画像'] as Text,
   left: ['Modelo à esquerda', 'Model on the left', '左のモデル'] as Text,

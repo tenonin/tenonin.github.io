@@ -219,7 +219,10 @@ nav a[aria-current]:before {
 }
 .backdrop {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  /* A altura maior da tela: a barra do navegador do celular some sem deixar faixa vazia. */
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
 }
 .backdrop img {
@@ -241,7 +244,7 @@ nav a[aria-current]:before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, #0d1114a6 0%, #0d111499 30%, #0d1114eb 48%);
+  background: linear-gradient(to right, #0d1114a6 0%, #0d111499 30%, #0d1114d1 48%);
 }
 .backdrop-note {
   margin-top: auto;
@@ -433,6 +436,9 @@ h1 span {
   overflow: hidden;
   border-radius: 8px;
 }
+.frame img:not([src]) {
+  visibility: hidden;
+}
 .frame img {
   display: block;
   width: 100%;
@@ -447,6 +453,42 @@ h1 span {
     inset 0 0 0 1px #000;
   cursor: grab;
   touch-action: none;
+}
+.invite {
+  animation: invite 2.8s ease-in-out infinite;
+}
+@keyframes invite {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  72% {
+    transform: translateX(-10px);
+  }
+  88% {
+    transform: translateX(10px);
+  }
+}
+.drag-hint {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+  background: var(--mark);
+  color: #111;
+  font: 600 0.875rem/1.5 var(--f);
+  white-space: nowrap;
+}
+.drag-hint svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
 }
 .selection:active {
   cursor: grabbing;
@@ -953,6 +995,9 @@ svg text {
   border-radius: 16px;
   overflow: hidden;
 }
+.card:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
 .card video {
   display: block;
   width: 100%;
@@ -1011,17 +1056,8 @@ svg text {
 .facts dd {
   color: var(--mut);
 }
-.contact {
+main > :last-child {
   padding-bottom: var(--gap);
-}
-.contact .intro {
-  color: var(--mut);
-  margin-bottom: 0.75rem;
-}
-.big {
-  font: 400 clamp(1.375rem, 4vw, 2rem)/1.3 var(--serif);
-  margin-bottom: 1.75rem;
-  overflow-wrap: anywhere;
 }
 
 @media (min-width: 601px) {
@@ -1073,36 +1109,15 @@ svg text {
   .langs button {
     min-height: 44px;
   }
-  .backdrop {
-    position: relative;
-    z-index: 0;
-    height: min(78vw, 44svh);
-    margin-inline: calc(50% - 50vw);
-    mask: linear-gradient(to top, transparent, #000 45%);
+  .backdrop:after {
+    background: #0d1114b8;
   }
-  .backdrop img {
-    opacity: 1;
-    transition: none;
-  }
-  .backdrop img:nth-child(1) {
-    clip-path: inset(0 61.5% 0 0);
-  }
-  .backdrop img:nth-child(2) {
-    clip-path: inset(0 54.5% 0 38.4%);
-  }
-  .backdrop img:nth-child(3) {
-    clip-path: inset(0 48.5% 0 45.4%);
-  }
-  .backdrop img:nth-child(4) {
-    clip-path: inset(0 0 0 51.4%);
-  }
-  .backdrop:after,
   .backdrop-note {
-    display: none;
+    margin: 0;
+    padding: 0;
   }
   .identity {
-    position: relative;
-    margin-top: -4.5rem;
+    padding-top: clamp(7rem, 22svh, 12rem);
   }
   h1 {
     font-size: clamp(2.5rem, 12.5vw, 5rem);
@@ -1190,6 +1205,9 @@ svg text {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .invite {
+    animation: none;
+  }
   .backdrop img {
     transition: none;
   }

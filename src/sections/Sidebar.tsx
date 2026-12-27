@@ -14,7 +14,7 @@ export default function Sidebar() {
   const active = useActiveSection(sections)
   return (
     <header className="sidebar">
-      <Backdrop level={Math.min(sections.indexOf(active), 3)} />
+      <Backdrop />
       <div className="identity">
         <h1>
           <span>Lucas Andrade</span> <span>Tenório</span>
@@ -26,7 +26,7 @@ export default function Sidebar() {
               {l.label}
             </ExternalLink>
           ))}
-          <a className="btn ghost" href={'mailto:' + contact.email}>
+          <a className="btn ghost" href={'mailto:' + contact.email} title={contact.email}>
             E-mail
           </a>
         </p>

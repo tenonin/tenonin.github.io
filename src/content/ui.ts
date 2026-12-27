@@ -6,7 +6,7 @@ export const ui = {
     exp: ['Experiência', 'Experience', '職歴'],
     tese: ['Pesquisa', 'Research', '研究'],
     proj: ['Projetos', 'Projects', 'プロジェクト'],
-    contato: ['Contato', 'Contact', '連絡先'],
+    competencias: ['Competências', 'Skills', 'スキル'],
   } as Record<string, Text>,
   role: [
     'Pesquisador em visão computacional e engenheiro de software',
@@ -55,15 +55,8 @@ export const ui = {
   mine: ['Minha parte', 'My part', '担当'] as Text,
   code: ['Código', 'Code', 'コード'] as Text,
   press: ['Notícia do lançamento', 'Launch coverage (Portuguese)', 'リリース記事（ポルトガル語）'] as Text,
-  skills: ['Competências', 'Skills', 'スキル'] as Text,
   edu: ['Formação', 'Education', '学歴'] as Text,
   idiomas: ['Idiomas', 'Languages', '言語'] as Text,
-  contact: ['Vamos conversar', 'Get in touch', 'お問い合わせ'] as Text,
-  contactText: [
-    'Estou em Recife, Brasil. O e-mail é o melhor caminho.',
-    'I am based in Recife, Brazil. Email works best.',
-    'ブラジル・レシフェ在住です。メールでのご連絡が確実です。',
-  ] as Text,
   langLabel: ['Idioma', 'Language', '言語'] as Text,
   skip: ['Ir para o conteúdo', 'Skip to content', '本文へ移動'] as Text,
 }

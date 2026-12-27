@@ -32,11 +32,13 @@ it('move a área da bancada com o mouse e recalcula o PSNR', async () => {
   await page.locator('.bench').scrollIntoViewIfNeeded()
   const before = await score.textContent(),
     box = (await page.locator('.bench .selection').boundingBox())!
+  expect(await page.locator('.bench .drag-hint').textContent()).toBe('Drag')
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
   await page.mouse.down()
   await page.mouse.move(box.x - 150, box.y + 60, { steps: 5 })
   await page.mouse.up()
   await expect.poll(() => score.textContent()).not.toBe(before)
+  expect(await page.locator('.bench .drag-hint').count()).toBe(0)
 })
 it('abre o resumo em inglês da dissertação', async () => {
   await page.getByRole('button', { name: 'Read the English abstract' }).first().click()
@@ -71,15 +73,29 @@ it('avisa quando o quadro não carrega', async () => {
 })
 it('mostra experiência, pesquisa e projetos nesta ordem', async () => {
   const ids = await page.locator('main > section[id]').evaluateAll(list => list.map(s => s.id))
-  expect(ids).toEqual(['sobre', 'exp', 'tese', 'proj', 'contato'])
+  expect(ids).toEqual(['sobre', 'exp', 'tese', 'proj', 'competencias'])
 })
-it('deixa o fundo mais nítido e marca o menu conforme a página desce', async () => {
+it('cobre a tela com o fundo e o deixa mais nítido conforme a página desce', async () => {
+  for (const viewport of [
+    { width: 1280, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto(url + 'en/')
+    const backdrop = page.locator('.backdrop'),
+      level = () => backdrop.getAttribute('data-level')
+    expect(await level()).toBe('0')
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight / 4, behavior: 'instant' }))
+    await expect.poll(level).toBe('2')
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+    await expect.poll(level).toBe('4')
+    expect(await backdrop.boundingBox()).toEqual({ x: 0, y: 0, ...viewport })
+  }
+})
+it('marca no menu a seção que está na tela', async () => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(url + 'en/')
-  expect(await page.getAttribute('.backdrop .on', 'src')).toContain('skyrim-32')
-  await page.locator('#proj').scrollIntoViewIfNeeded()
   await page.locator('nav a', { hasText: 'Projects' }).click()
-  await expect.poll(() => page.getAttribute('.backdrop .on', 'src')).toContain('skyrim.webp')
-  expect(await page.textContent('nav [aria-current]')).toBe('Projects')
+  await expect.poll(() => page.textContent('nav [aria-current]'), { timeout: 5_000 }).toBe('Projects')
 })
 it('não gera erros no console', () => expect(errors).toEqual([]))

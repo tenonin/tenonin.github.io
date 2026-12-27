@@ -1,4 +1,4 @@
-import { useId, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { bench } from '../content/bench'
 import { useLanguage } from '../i18n/LanguageProvider'
 import { moveBox, type Box } from '../vision/image'
@@ -27,12 +27,17 @@ export default function FrameBox({ src, alt, width, height, box, onBox, children
   const root = useRef<HTMLDivElement>(null)
   const grab = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
+  // O aviso para arrastar some no primeiro uso.
+  const [used, setUsed] = useState(false)
 
   const locate = (e: { clientX: number; clientY: number }) => {
     const r = root.current!.getBoundingClientRect()
     return { x: ((e.clientX - r.left) / r.width) * width, y: ((e.clientY - r.top) / r.height) * height }
   }
-  const move = (x: number, y: number) => onBox(moveBox(box, x, y, width, height))
+  const move = (x: number, y: number) => {
+    setUsed(true)
+    onBox(moveBox(box, x, y, width, height))
+  }
   const center = (p: { x: number; y: number }) => move(p.x - box.size / 2, p.y - box.size / 2)
 
   const down = (e: PointerEvent) => {
@@ -79,7 +84,7 @@ export default function FrameBox({ src, alt, width, height, box, onBox, children
       <img src={src} alt={alt} width={width} height={height} draggable={false} />
       {children}
       <div
-        className="selection"
+        className={used ? 'selection' : 'selection invite'}
         tabIndex={0}
         role="application"
         aria-label={`${t(bench.box)}: x ${box.x}, y ${box.y}`}
@@ -91,7 +96,16 @@ export default function FrameBox({ src, alt, width, height, box, onBox, children
           width: percent(box.size, width),
           height: percent(box.size, height),
         }}
-      />
+      >
+        {!used && (
+          <span className="drag-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5M18.5 8.5 22 12l-3.5 3.5" />
+            </svg>
+            {t(bench.drag)}
+          </span>
+        )}
+      </div>
       <span className="sr" id={help}>
         {t(bench.boxHelp)}
       </span>

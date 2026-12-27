@@ -4,7 +4,6 @@ import { LanguageProvider, useLanguage } from './i18n/LanguageProvider'
 import type { Lang } from './i18n/languages'
 import About from './sections/About'
 import Background from './sections/Background'
-import Contact from './sections/Contact'
 import Experience from './sections/Experience'
 import Projects from './sections/Projects'
 import Research from './sections/Research'
@@ -30,7 +29,6 @@ function Page() {
           <Research />
           <Projects />
           <Background />
-          <Contact />
         </main>
       </div>
     </>
