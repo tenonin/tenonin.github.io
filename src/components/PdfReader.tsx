@@ -12,7 +12,8 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
   const cv = useRef<HTMLCanvasElement>(null),
     box = useRef<HTMLDivElement>(null),
     text = useRef<HTMLDivElement>(null)
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLDivElement>(null),
+    bar = useRef<HTMLDivElement>(null)
   // Quem abre o leitor pelo teclado já cai dentro dele. Ao fechar, o foco segue no botão usado.
   useEffect(() => root.current!.focus(), [])
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null)
@@ -91,7 +92,12 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
     }
   }, [pdf, n, w, zoom])
   const total = pdf?.numPages ?? 0
-  const go = (k: number) => setN(Math.min(Math.max(k, 1), total || 1))
+  const go = (k: number) => {
+    setN(Math.min(Math.max(k, 1), total || 1))
+    // Quem virou a página lá embaixo começa a próxima pelo alto da folha, logo abaixo da barra.
+    const hidden = box.current!.getBoundingClientRect().top - bar.current!.getBoundingClientRect().bottom
+    if (hidden < 0) scrollBy({ top: hidden, behavior: 'instant' })
+  }
   // O número digitado só vale ao confirmar: assim dá para apagar o campo e escrever outro.
   const commit = () => {
     if (draft) go(Math.round(+draft))
@@ -99,7 +105,7 @@ export default function PdfReader({ doc, start }: { doc: Doc; start: number }) {
   }
   return (
     <div className="reader" ref={root} tabIndex={-1} role="group" aria-label={doc.title}>
-      <div className="reader-bar">
+      <div className="reader-bar" ref={bar}>
         <button onClick={() => go(n - 1)} disabled={n <= 1} aria-label={t(r.prev)}>
           ←
         </button>
