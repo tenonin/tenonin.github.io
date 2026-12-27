@@ -39,6 +39,8 @@ it('move a área da bancada com o mouse e recalcula o PSNR', async () => {
   await page.mouse.up()
   await expect.poll(() => score.textContent()).not.toBe(before)
   expect(await page.locator('.bench .drag-hint').count()).toBe(0)
+  await page.getByRole('button', { name: 'Dead Cells' }).click()
+  expect(await page.locator('.bench .drag-hint').count()).toBe(0)
 })
 it('abre o resumo em inglês da dissertação', async () => {
   await page.getByRole('button', { name: 'Read the English abstract' }).first().click()
@@ -61,6 +63,8 @@ it('mostra o conteúdo sem JavaScript', async () => {
     plain = await context.newPage()
   await plain.goto(url + 'pt/')
   expect(await plain.locator('h1').textContent()).toBe('Lucas Andrade Tenório')
+  expect(await plain.locator('.bench').textContent()).toContain('precisa de JavaScript')
+  expect(await plain.locator('.bench-body').isVisible()).toBe(false)
   await context.close()
 })
 it('avisa quando o quadro não carrega', async () => {
@@ -93,8 +97,9 @@ it('cobre a tela com o fundo e o deixa mais nítido conforme a página desce', a
   }
 })
 it('marca no menu a seção que está na tela', async () => {
-  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.setViewportSize({ width: 1920, height: 1080 })
   await page.goto(url + 'en/')
+  expect(await page.textContent('nav [aria-current]')).toBe('About')
   await page.locator('nav a', { hasText: 'Projects' }).click()
   await expect.poll(() => page.textContent('nav [aria-current]'), { timeout: 5_000 }).toBe('Projects')
 })

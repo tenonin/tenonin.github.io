@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { bench, outputFile, outputs, viewer } from '../content/bench'
 import { ui } from '../content/ui'
 import { useLanguage } from '../i18n/LanguageProvider'
-import { resizeBox } from '../vision/image'
+import { resizeBox, type Box } from '../vision/image'
 import Choice from './Choice'
 import FrameBox from './FrameBox'
+import NeedsScript from './NeedsScript'
 import Slider from './Slider'
 import { useNear } from './useNear'
 
@@ -14,6 +15,11 @@ export default function OutputViewer() {
   const [root, near] = useNear<HTMLElement>()
   const [dataset, setDataset] = useState(outputs.datasets[0])
   const [box, setBox] = useState(dataset.box)
+  const [used, setUsed] = useState(false)
+  const change = (next: Box) => {
+    setUsed(true)
+    setBox(next)
+  }
   const [models, setModels] = useState(['hat-antes', 'hat-depois'])
   const { id, name, width, height } = dataset
   const labels = [t(viewer.left), t(viewer.right)]
@@ -25,6 +31,7 @@ export default function OutputViewer() {
   return (
     <figure className="viewer" id="saidas" ref={root}>
       <h4>{t(viewer.title)}</h4>
+      <NeedsScript />
       <div className="viewer-body">
         {models.map((model, side) => (
           <div className="side" key={side}>
@@ -60,7 +67,8 @@ export default function OutputViewer() {
           width={width}
           height={height}
           box={box}
-          onBox={setBox}
+          onBox={change}
+          hint={!used}
         />
         <div className="controls">
           <p>{t(viewer.help)}</p>
@@ -72,7 +80,7 @@ export default function OutputViewer() {
             min={160}
             max={800}
             step={40}
-            onChange={v => setBox(resizeBox(box, v, width, height))}
+            onChange={v => change(resizeBox(box, v, width, height))}
           />
         </div>
       </div>

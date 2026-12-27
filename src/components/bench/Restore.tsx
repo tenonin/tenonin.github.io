@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { bench, frameSize, type Frame, type Method } from '../../content/bench'
 import { useLanguage } from '../../i18n/LanguageProvider'
-import { crop, resizeBox } from '../../vision/image'
+import { crop, resizeBox, type Box } from '../../vision/image'
 import { errorMap, psnr } from '../../vision/metrics'
 import { resize, sharpen } from '../../vision/resize'
 import FrameBox from '../FrameBox'
@@ -13,9 +13,15 @@ const SCALE = 4
 const methods: Method[] = ['nearest', 'bilinear', 'bicubic', 'sharp']
 const { width, height } = frameSize
 
-export default function Restore({ frame }: { frame: Frame }) {
+type Props = { frame: Frame; hint: boolean; onUse: () => void }
+
+export default function Restore({ frame, hint, onUse }: Props) {
   const { t, locale } = useLanguage()
   const [box, setBox] = useState(frame.restore)
+  const change = (next: Box) => {
+    onUse()
+    setBox(next)
+  }
   const [method, setMethod] = useState<Method>('bicubic')
   const { pixels, failed } = usePixels(frame.src)
 
@@ -52,7 +58,7 @@ export default function Restore({ frame }: { frame: Frame }) {
         <p className="help" role={failed ? 'alert' : undefined}>
           {t(failed ? bench.failed : bench.restoreHelp)}
         </p>
-        <FrameBox src={frame.src} alt={frame.name} width={width} height={height} box={box} onBox={setBox} />
+        <FrameBox src={frame.src} alt={frame.name} width={width} height={height} box={box} onBox={change} hint={hint} />
         <Slider
           label={t(bench.size)}
           value={box.size}
@@ -60,7 +66,7 @@ export default function Restore({ frame }: { frame: Frame }) {
           min={64}
           max={256}
           step={32}
-          onChange={v => setBox(resizeBox(box, v, width, height))}
+          onChange={v => change(resizeBox(box, v, width, height))}
         />
       </div>
       <div className="panels">

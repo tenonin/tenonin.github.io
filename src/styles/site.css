@@ -244,7 +244,7 @@ nav a[aria-current]:before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, #0d1114a6 0%, #0d111499 30%, #0d1114d1 48%);
+  background: linear-gradient(to right, #0d11148c 0%, #0d11148c 30%, #0d1114d1 48%);
 }
 .backdrop-note {
   margin-top: auto;
@@ -1110,7 +1110,7 @@ main > :last-child {
     min-height: 44px;
   }
   .backdrop:after {
-    background: #0d1114b8;
+    background: #0d1114c6;
   }
   .backdrop-note {
     margin: 0;
@@ -1202,6 +1202,13 @@ main > :last-child {
   }
   .reader-bar select {
     max-width: 8rem;
+  }
+}
+@media (scripting: none) {
+  .bench-bar > :last-child,
+  .bench-body,
+  .viewer-body {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

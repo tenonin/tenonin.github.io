@@ -57,6 +57,11 @@ export const ui = {
   press: ['Notícia do lançamento', 'Launch coverage (Portuguese)', 'リリース記事（ポルトガル語）'] as Text,
   edu: ['Formação', 'Education', '学歴'] as Text,
   idiomas: ['Idiomas', 'Languages', '言語'] as Text,
+  needsScript: [
+    'Esta parte é interativa e precisa de JavaScript.',
+    'This part is interactive and needs JavaScript.',
+    'この部分はインタラクティブで、JavaScriptが必要です。',
+  ] as Text,
   langLabel: ['Idioma', 'Language', '言語'] as Text,
   skip: ['Ir para o conteúdo', 'Skip to content', '本文へ移動'] as Text,
 }
