@@ -24,6 +24,7 @@ export default function Sidebar() {
     <header className="sidebar">
       <Backdrop />
       <div className="identity">
+        <img className="photo" src={contact.photo} alt={t(ui.photo)} width={336} height={336} />
         <h1>
           <span>Lucas Andrade</span> <span>Tenório</span>
         </h1>
@@ -36,6 +37,9 @@ export default function Sidebar() {
           ))}
           <a className="btn ghost" href={'mailto:' + contact.email} title={contact.email}>
             E-mail
+          </a>
+          <a className="btn ghost" href={contact.cv}>
+            {t(ui.cv)}
           </a>
         </p>
       </div>

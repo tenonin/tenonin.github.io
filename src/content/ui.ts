@@ -13,6 +13,8 @@ export const ui = {
     'Computer vision researcher and software engineer',
     'コンピュータビジョン研究者・ソフトウェアエンジニア',
   ] as Text,
+  photo: ['Foto de Lucas Andrade Tenório', 'Photo of Lucas Andrade Tenório', 'Lucas Andrade Tenórioの写真'] as Text,
+  cv: ['Currículo em inglês (PDF)', 'CV (PDF)', '英文履歴書（PDF）'] as Text,
   description: [
     'Lucas Andrade Tenório, pesquisador em visão computacional e engenheiro de software: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.',
     'Lucas Andrade Tenório, computer vision researcher and software engineer: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.',

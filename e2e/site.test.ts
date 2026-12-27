@@ -118,4 +118,22 @@ it('marca no menu a seção que está na tela', async () => {
   await page.locator('nav a', { hasText: 'Projects' }).click()
   await expect.poll(() => page.textContent('nav [aria-current]'), { timeout: 5_000 }).toBe('Projects')
 })
+it('mostra a coluna fixa inteira em telas comuns', async () => {
+  for (const [width, height] of [
+    [1366, 640],
+    [1280, 720],
+    [1440, 900],
+  ])
+    for (const lang of ['pt', 'en', 'ja']) {
+      await page.setViewportSize({ width, height })
+      await page.goto(`${url}${lang}/`)
+      const hidden = await page.locator('.sidebar').evaluate(e => e.scrollHeight - e.clientHeight)
+      expect(hidden, `${width}x${height} ${lang}`).toBe(0)
+    }
+})
+it('oferece o currículo em PDF', async () => {
+  const link = await page.locator('.sidebar a[href$=".pdf"]').getAttribute('href')
+  const file = await page.request.get(new URL(link!, url).href)
+  expect(file.headers()['content-type']).toContain('pdf')
+})
 it('não gera erros no console', () => expect(errors).toEqual([]))

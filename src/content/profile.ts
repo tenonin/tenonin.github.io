@@ -2,6 +2,8 @@ import type { Text } from '../i18n/languages'
 
 export const contact = {
   email: 'luante2000@gmail.com',
+  photo: '/figures/lucas.webp',
+  cv: '/docs/lucas-tenorio-cv-en.pdf',
   links: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/lucasatenorio/' },
     { label: 'GitHub', url: 'https://github.com/tenonin' },
