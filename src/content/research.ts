@@ -3,8 +3,13 @@ import { ui } from './ui'
 
 export const research = {
   insights: ['O que aprendi', 'What I learned', '研究から得た知見'] as Text,
+  moreMethod: [
+    'Dados, treino e testes estatísticos',
+    'Data, training and statistical tests',
+    'データ・学習・統計検定',
+  ] as Text,
   retrain: [
-    'Efeito do re-treinamento com imagens de jogos (PSNR, em dB)',
+    'Efeito do retreinamento com imagens de jogos (PSNR, em dB)',
     'Effect of retraining on game images (PSNR, dB)',
     'ゲーム画像による再学習の効果（PSNR、dB）',
   ] as Text,
@@ -24,11 +29,11 @@ export const research = {
   chart1Note: [
     'Só o Throne and Liberty foi capturado para o mestrado. O GameIR é de Zhou et al. (2024), gerado no simulador CARLA, e o Atronach Detector é de eccLykta (GitHub, 2021). Quantidades da dissertação, exceto a do GameIR, que vem da defesa e conta pares de baixa e alta resolução.',
     'Only Throne and Liberty was captured for the master’s. GameIR is by Zhou et al. (2024), generated in the CARLA simulator, and Atronach Detector is by eccLykta (GitHub, 2021). Counts come from the dissertation, except GameIR, which comes from the defense and counts low/high resolution pairs.',
-    '修士研究のために撮影したのはThrone and Libertyのみです。GameIRはZhouら（2024）がCARLAシミュレータで作成、Atronach DetectorはeccLykta（GitHub、2021）によるものです。枚数は論文に基づきます。GameIRのみ審査発表時の数で、低・高解像度のペア数です。',
+    '修士研究のためにキャプチャしたのはThrone and Libertyのみです。GameIRはZhouら（2024）がCARLAシミュレータで作成、Atronach DetectorはeccLykta（GitHub、2021）によるものです。枚数は論文に基づきます。GameIRのみ審査発表時の数で、低・高解像度のペア数です。',
   ] as Text,
   chart2: [
     'Qualidade após reduzir e ampliar a imagem (PSNR, em dB)',
-    'Quality after shrinking and enlarging the image (PSNR, dB)',
+    'Quality after downscaling and upscaling the image (PSNR, dB)',
     '縮小・拡大後の画質（PSNR、dB）',
   ] as Text,
   chart2Note: [
@@ -78,9 +83,9 @@ export const insights: { h: Text; p: Text }[] = [
   {
     h: ['Treinar com imagens de jogos compensa', 'Training on game images pays off', 'ゲーム画像での学習は効果がある'],
     p: [
-      'Re-treinado, o HAT passou de 37,3 para 42,1 dB no GameIR e teve a maior média de PSNR nos três conjuntos. No Throne and Liberty, a diferença para o Real-ESRGAN não foi estatisticamente significativa (p = 0,90).',
-      'After retraining, HAT went from 37.3 to 42.1 dB on GameIR and had the highest mean PSNR on all three sets. On Throne and Liberty, the difference from Real-ESRGAN was not statistically significant (p = 0.90).',
-      '再学習により、HATはGameIRで37.3 dBから42.1 dBに向上。3つのデータセットすべてで平均PSNRが最も高くなりました。ただしThrone and Libertyでは、Real-ESRGANとの差は統計的に有意ではありません（p = 0.90）。',
+      'Depois do retreinamento, o HAT teve a maior média de PSNR nos três conjuntos. No Throne and Liberty, a diferença para o Real-ESRGAN não foi estatisticamente significativa (p = 0,90).',
+      'After retraining, HAT had the highest mean PSNR on all three sets. On Throne and Liberty, the difference from Real-ESRGAN was not statistically significant (p = 0.90).',
+      '再学習後のHATは、3つのデータセットすべてで平均PSNRが最も高くなりました。ただしThrone and Libertyでは、Real-ESRGANとの差は統計的に有意ではありません（p = 0.90）。',
     ],
   },
   {
@@ -113,7 +118,8 @@ export type Doc = {
   outline: Outline
   kind: Text
   byline: Text
-  summary: { h: Text; p: Text }[]
+  /** `more` fica recolhido. */
+  summary: { h: Text; p: Text; more?: Text }[]
   bibtex: string
 }
 const abstract: Text = ['Resumo', 'Abstract (Portuguese)', '要旨（ポルトガル語）']
@@ -159,7 +165,7 @@ export const docs: Doc[] = [
       {
         h: ui.asks,
         p: [
-          'Empresas como NVIDIA e AMD não divulgam as redes nem os dados que usam. O que muda quando modelos públicos são re-treinados com imagens de jogos?',
+          'Empresas como NVIDIA e AMD não divulgam as redes nem os dados que usam. O que muda quando modelos públicos são retreinados com imagens de jogos?',
           'Companies such as NVIDIA and AMD do not disclose their networks or data. What changes when public models are retrained on game images?',
           'NVIDIAやAMDなどの企業は、ネットワークも学習データも公開していません。公開モデルをゲーム画像で再学習させると何が変わるのか。',
         ],
@@ -167,15 +173,20 @@ export const docs: Doc[] = [
       {
         h: ui.method,
         p: [
-          'Real-ESRGAN e HAT, antes e depois do re-treinamento, em três conjuntos de imagens: Skyrim, Throne and Liberty e GameIR. Os modelos ampliam cada quadro 4 vezes. No Skyrim e no Throne and Liberty, a versão reduzida foi gerada com interpolação bicúbica. O treino usou uma GPU NVIDIA A100. As diferenças entre os modelos foram testadas com t de Student ou Mann-Whitney, conforme o teste de normalidade de Shapiro-Wilk.',
-          'Real-ESRGAN and HAT, before and after retraining, on three image sets: Skyrim, Throne and Liberty and GameIR. The models upscale each frame 4 times. For Skyrim and Throne and Liberty, the reduced version was generated with bicubic interpolation. Training used an NVIDIA A100 GPU. Differences between the models were tested with Student’s t-test or Mann-Whitney, depending on the Shapiro-Wilk normality test.',
-          'Real-ESRGANとHATを再学習の前後で比較。対象はSkyrim、Throne and Liberty、GameIRの3つの画像セットで、各フレームを4倍に拡大します。SkyrimとThrone and Libertyの低解像度版はバイキュービック補間で生成しました。学習にはNVIDIA A100を使用。モデル間の差は、シャピロ・ウィルク検定で正規性を確認したうえで、t検定またはマン・ホイットニー検定で検証しました。',
+          'Real-ESRGAN e HAT, antes e depois do retreinamento, em três conjuntos de imagens: Skyrim, Throne and Liberty e GameIR. Os modelos ampliam cada quadro em 4x.',
+          'Real-ESRGAN and HAT, before and after retraining, on three image sets: Skyrim, Throne and Liberty and GameIR. The models upscale each frame by 4x.',
+          'Real-ESRGANとHATを再学習の前後で比較。対象はSkyrim、Throne and Liberty、GameIRの3つの画像セットで、各フレームを4倍に拡大します。',
+        ],
+        more: [
+          'No Skyrim e no Throne and Liberty, a versão reduzida foi gerada com interpolação bicúbica. O treino usou uma GPU NVIDIA A100. As diferenças entre os modelos foram testadas com t de Student ou Mann-Whitney, conforme o teste de normalidade de Shapiro-Wilk.',
+          'For Skyrim and Throne and Liberty, the low-resolution version was generated with bicubic interpolation. Training used an NVIDIA A100 GPU. Differences between the models were tested with Student’s t-test or Mann-Whitney, depending on the Shapiro-Wilk normality test.',
+          'SkyrimとThrone and Libertyの低解像度版はバイキュービック補間で生成しました。学習にはNVIDIA A100を使用。モデル間の差は、シャピロ・ウィルク検定で正規性を確認したうえで、t検定またはマン・ホイットニー検定で検証しました。',
         ],
       },
       {
         h: finding,
         p: [
-          'O re-treinamento aumentou o PSNR dos dois modelos nos três conjuntos. O maior ganho foi do HAT no GameIR: de 37,3 para 42,1 dB.',
+          'O retreinamento aumentou o PSNR dos dois modelos nos três conjuntos. O maior ganho foi do HAT no GameIR: de 37,3 para 42,1 dB.',
           'Retraining raised the PSNR of both models on all three sets. The largest gain was HAT on GameIR, from 37.3 to 42.1 dB.',
           '再学習により、3つのセットすべてで両モデルのPSNRが向上。最大の伸びはGameIRでのHATで、37.3 dBから42.1 dBになりました。',
         ],
@@ -222,16 +233,16 @@ export const docs: Doc[] = [
       {
         h: ui.method,
         p: [
-          'Um dataset com 2.441 imagens de 9 jogos: 2.259 do Atronach Detector, base pública de Skyrim (eccLykta), e 182 enviadas por voluntários. Elas foram reduzidas em três escalas, com e sem degradação.',
-          'A dataset of 2,441 images from 9 games: 2,259 from Atronach Detector, a public Skyrim dataset (eccLykta), and 182 sent by volunteers. They were reduced at three scales, with and without degradation.',
+          'Um dataset com 2.441 imagens de 9 jogos: 2.259 do Atronach Detector, base pública de Skyrim (eccLykta), e 182 enviadas por voluntários. Elas foram reduzidas a três tamanhos, com e sem degradação.',
+          'A dataset of 2,441 images from 9 games: 2,259 from Atronach Detector, a public Skyrim dataset (eccLykta), and 182 sent by volunteers. They were downscaled to three sizes, with and without degradation.',
           '9本のゲームの画像2,441枚。2,259枚は公開データセットAtronach Detector（Skyrim、eccLykta）、182枚は有志の提供によるものです。これらを3段階に縮小し、劣化あり・なしで構成したデータセット。',
         ],
       },
       {
         h: finding,
         p: [
-          'Ruído pesa mais que resolução: reduzir 2 vezes com sal e pimenta (23,0 dB) foi pior que reduzir 4 vezes sem ruído (28,9 dB).',
-          'Noise hurts more than resolution: shrinking 2 times with salt and pepper (23.0 dB) was worse than shrinking 4 times without noise (28.9 dB).',
+          'Ruído pesa mais que resolução: reduzir a 1/2 com sal e pimenta (23,0 dB) foi pior que reduzir a 1/4 sem ruído (28,9 dB).',
+          'Noise hurts more than resolution: downscaling to 1/2 with salt-and-pepper noise (23.0 dB) was worse than downscaling to 1/4 without noise (28.9 dB).',
           '解像度よりノイズの影響が大きい結果に。ごま塩ノイズ付きの1/2縮小（23.0 dB）は、ノイズなしの1/4縮小（28.9 dB）を下回りました。',
         ],
       },
@@ -266,7 +277,7 @@ export const psnr = [
   [23.0, 19.72, 16.96],
 ]
 
-/** PSNR em dB antes e depois do re-treinamento (Tabela 3 da dissertação; em Throne and Liberty, Real-ESRGAN segue a seção 5.3). */
+/** PSNR em dB antes e depois do retreinamento (Tabela 3 da dissertação; em Throne and Liberty, Real-ESRGAN segue a seção 5.3). */
 export const retraining = [
   {
     dataset: 'GameIR',

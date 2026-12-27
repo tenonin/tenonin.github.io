@@ -1,6 +1,7 @@
 import { useId, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { bench } from '../content/bench'
 import { useLanguage } from '../i18n/LanguageProvider'
+import { useNear } from './useNear'
 import { moveBox, type Box } from '../vision/image'
 
 type Props = {
@@ -26,7 +27,7 @@ const arrows: Record<string, [number, number]> = {
 export default function FrameBox({ src, alt, width, height, box, onBox, hint, children }: Props) {
   const { t } = useLanguage()
   const help = useId()
-  const root = useRef<HTMLDivElement>(null)
+  const [root, seen] = useNear<HTMLDivElement>('-80px')
   const grab = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
 
@@ -81,7 +82,7 @@ export default function FrameBox({ src, alt, width, height, box, onBox, hint, ch
       <img src={src} alt={alt} width={width} height={height} draggable={false} />
       {children}
       <div
-        className={hint ? 'selection invite' : 'selection'}
+        className={hint && seen ? 'selection invite' : 'selection'}
         tabIndex={0}
         role="application"
         aria-label={`${t(bench.box)}: x ${box.x}, y ${box.y}`}

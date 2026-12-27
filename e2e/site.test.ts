@@ -51,6 +51,21 @@ it('troca de idioma e de endereço', async () => {
   await expect.poll(() => page.url()).toMatch(/\/ja\/$/)
   expect(await page.getAttribute('html', 'lang')).toBe('ja')
 })
+it('volta ao idioma do endereço com o botão Voltar', async () => {
+  await page.goto(url + 'pt/')
+  await page.locator('nav a').nth(3).click()
+  await page.getByRole('button', { name: 'EN', exact: true }).click()
+  await expect.poll(() => page.url()).toContain('/en/')
+  await page.goBack()
+  await expect.poll(() => page.getAttribute('html', 'lang')).toBe('pt-BR')
+})
+it('mantém o menu na tela do celular', async () => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(url + 'pt/')
+  await page.locator('#competencias').scrollIntoViewIfNeeded()
+  await expect.poll(async () => (await page.locator('nav').boundingBox())!.y).toBe(0)
+  await page.setViewportSize({ width: 1280, height: 900 })
+})
 it('não passa da largura de um celular pequeno', async () => {
   await page.setViewportSize({ width: 360, height: 800 })
   for (const lang of ['pt', 'en', 'ja']) {

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import Backdrop from '../components/Backdrop'
 import ExternalLink from '../components/ExternalLink'
 import { useActiveSection } from '../components/useActiveSection'
@@ -12,6 +13,13 @@ const sections = Object.keys(ui.nav)
 export default function Sidebar() {
   const { t, lang, setLang } = useLanguage()
   const active = useActiveSection(sections)
+  const menu = useRef<HTMLElement>(null)
+  // No celular o menu rola de lado: a seção atual fica sempre visível.
+  useEffect(() => {
+    const bar = menu.current!,
+      item = bar.querySelector<HTMLElement>('[aria-current]')!
+    bar.scrollTo({ left: item.offsetLeft - (bar.clientWidth - item.offsetWidth) / 2 })
+  }, [active, lang])
   return (
     <header className="sidebar">
       <Backdrop />
@@ -31,7 +39,7 @@ export default function Sidebar() {
           </a>
         </p>
       </div>
-      <nav>
+      <nav ref={menu}>
         {sections.map(id => (
           <a key={id} href={'#' + id} aria-current={id === active ? 'true' : undefined}>
             {t(ui.nav[id])}

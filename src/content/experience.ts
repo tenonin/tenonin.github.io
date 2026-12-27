@@ -32,7 +32,7 @@ export const jobs: Job[] = [
   {
     org: 'DI2WIN',
     when: ['jun/2024 – nov/2026', 'Jun 2024 – Nov 2026', '2024年6月 – 2026年11月'],
-    role: ['Engenheiro de P&D pleno', 'R&D engineer, mid level', 'R&Dエンジニア（ミドルクラス）'],
+    role: ['Engenheiro de P&D pleno', 'R&D engineer, mid level', 'R&Dエンジニア（中堅）'],
     items: [
       [
         'Liderança do projeto e da evolução de um sistema de análise de documentos de ponta a ponta, que detecta figuras e assinaturas com modelos de detecção e segmentação.',

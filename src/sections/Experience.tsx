@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { jobs } from '../content/experience'
 import { ui } from '../content/ui'
 import { useLanguage } from '../i18n/LanguageProvider'
@@ -21,7 +22,16 @@ export default function Experience() {
       <div>
         {jobs.map((j, k) => (
           <article className="job" key={k}>
-            <p className="when">{t(j.when)}</p>
+            <p className="when">
+              {/* A data só quebra depois do travessão. */}
+              {t(j.when)
+                .split(/(?<=–) /)
+                .map(part => (
+                  <Fragment key={part}>
+                    <span>{part}</span>{' '}
+                  </Fragment>
+                ))}
+            </p>
             <div>
               <h3>{t(j.role)}</h3>
               <p className="org">{j.org}</p>

@@ -35,6 +35,14 @@ export const ui = {
         'APIからデプロイまで、モデルを本番環境へ。OCRのデータ拡張の処理時間を、品質を保ったまま76%短縮。',
       ],
     },
+    {
+      h: ['Formação e tecnologias', 'Education and tools', '学歴・技術'],
+      p: [
+        'Mestrado em Engenharia de Software pela CESAR School. Python, PyTorch, OpenCV, ONNX, Docker e Azure DevOps.',
+        'M.Sc. in Software Engineering from CESAR School. Python, PyTorch, OpenCV, ONNX, Docker and Azure DevOps.',
+        'CESAR Schoolソフトウェア工学修士。Python、PyTorch、OpenCV、ONNX、Docker、Azure DevOps。',
+      ],
+    },
   ] as { h: Text; p: Text }[],
   backdrop: [
     'O fundo é um quadro de Skyrim. Ele começa a 1/32 da resolução e fica nítido conforme você desce a página.',
@@ -43,7 +51,7 @@ export const ui = {
   ] as Text,
   details: ['Como foi feito', 'How it was made', '開発の詳細'] as Text,
   site: 'Lucas Andrade Tenório',
-  more: ['Mais atividades', 'More', 'その他の業務'] as Text,
+  more: ['Mais atividades', 'More responsibilities', 'その他の業務'] as Text,
   thesis: ['Dissertação', 'Dissertation', '修士論文'] as Text,
   figure: ['Figura', 'Figure', '図'] as Text,
   asks: ['Pergunta', 'Question', '問い'] as Text,

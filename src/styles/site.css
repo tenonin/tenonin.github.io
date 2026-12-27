@@ -76,6 +76,11 @@ figure {
   margin: 0;
   padding: 0;
 }
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
 h1,
 h2,
 h3,
@@ -257,6 +262,8 @@ nav a[aria-current]:before {
 
 section + section {
   padding-top: var(--gap);
+  /* Pelo menu, o título para perto do topo, sem o espaço inteiro entre seções. */
+  scroll-margin-top: calc(4.5rem - var(--gap));
 }
 section > h2 {
   margin-bottom: 2.5rem;
@@ -371,6 +378,9 @@ h1 span {
   color: var(--acc);
   margin-bottom: 1.25rem;
 }
+.when span {
+  white-space: nowrap;
+}
 .job ul {
   padding-left: 1.15rem;
 }
@@ -455,7 +465,7 @@ h1 span {
   touch-action: none;
 }
 .invite {
-  animation: invite 2.8s ease-in-out infinite;
+  animation: invite 2.8s ease-in-out 3;
 }
 @keyframes invite {
   0%,
@@ -885,6 +895,10 @@ svg text {
   gap: 1rem;
   padding: 0.6rem;
   border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
 }
 .reader-bar button {
   border: 1px solid var(--line);
@@ -1090,21 +1104,18 @@ main > :last-child {
     padding-inline: 1.5rem;
     max-width: 48rem;
     margin: auto;
-  }
-  .sidebar {
     position: relative;
-    height: auto;
-    padding-block: 0;
-    overflow: visible;
-    gap: 1.5rem;
+  }
+  /* Sem a caixa da coluna, o menu pode ficar preso no topo pela página inteira. */
+  .sidebar {
+    display: contents;
   }
   .langs {
     position: absolute;
     top: 0.75rem;
-    right: -0.25rem;
+    right: 1rem;
     background: #0d1114cc;
     border-radius: 8px;
-    margin: 0;
   }
   .langs button {
     min-height: 44px;
@@ -1114,7 +1125,6 @@ main > :last-child {
   }
   .backdrop-note {
     margin: 0;
-    padding: 0;
   }
   .identity {
     padding-top: clamp(7rem, 22svh, 12rem);
@@ -1123,22 +1133,33 @@ main > :last-child {
     font-size: clamp(2.5rem, 12.5vw, 5rem);
   }
   nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.4rem;
-    margin: 0;
+    gap: 1.5rem;
+    margin: 1.5rem -1.5rem 0;
+    padding-inline: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--bg);
+    /* O fundo da barra vai até as bordas da tela, sem criar rolagem lateral. */
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
   }
   nav a {
-    min-height: 44px;
+    flex: none;
+    min-height: 48px;
+    border-bottom: 2px solid transparent;
   }
   nav a:before {
     display: none;
   }
   nav a[aria-current] {
-    color: var(--mut);
+    border-color: var(--mark);
   }
-  html {
-    scroll-padding-top: 1.5rem;
+  .reader-bar {
+    top: 48px;
   }
 }
 @media (max-width: 600px) {

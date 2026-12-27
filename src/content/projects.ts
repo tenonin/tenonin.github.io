@@ -11,6 +11,8 @@ export type Project = {
   method?: Text
   mine?: Text
   video?: string
+  /** Proporção do vídeo, quando não é 16/9. */
+  shape?: string
   note?: Text
   links: { t: Text; url: string }[]
 }
@@ -27,18 +29,18 @@ export const projects: Project[] = [
       '低解像度のフレームから鮮明な画像を復元するには？',
     ],
     method: [
-      'No TCC, um dataset com 2.441 imagens de 9 jogos, 93% delas de Skyrim. No mestrado, Real-ESRGAN e HAT re-treinados com imagens de jogos.',
+      'No TCC, um dataset com 2.441 imagens de 9 jogos, 93% delas de Skyrim. No mestrado, Real-ESRGAN e HAT retreinados com imagens de jogos.',
       'In the bachelor’s thesis, a dataset of 2,441 images from 9 games, 93% of them from Skyrim. In the master’s, Real-ESRGAN and HAT retrained on game images.',
       '卒業論文では9本のゲームから2,441枚の画像データセットを構築（93%はSkyrim）。修士研究ではReal-ESRGANとHATをゲーム画像で再学習。',
     ],
     mine: [
-      'Autoria dos dois trabalhos. Montei o SRGame com 2.259 imagens da base pública Atronach Detector (eccLykta) e 182 enviadas por voluntários, e gerei as versões reduzidas. No mestrado, capturei as imagens de Throne and Liberty, re-treinei os modelos e avaliei os resultados. Os outros dois conjuntos do mestrado são públicos, de outros autores.',
-      'Author of both works. I assembled SRGame from 2,259 images of the public Atronach Detector dataset (eccLykta) and 182 sent by volunteers, and generated the reduced versions. In the master’s, I captured the Throne and Liberty images, retrained the models and evaluated the results. The other two sets in the master’s are public, by other authors.',
+      'Autoria dos dois trabalhos. Montei o SRGame com 2.259 imagens da base pública Atronach Detector (eccLykta) e 182 enviadas por voluntários, e gerei as versões reduzidas. No mestrado, capturei as imagens de Throne and Liberty, retreinei os modelos e avaliei os resultados. Os outros dois conjuntos do mestrado são públicos, de outros autores.',
+      'Author of both works. I assembled SRGame from 2,259 images of the public Atronach Detector dataset (eccLykta) and 182 sent by volunteers, and generated the downscaled versions. In the master’s, I captured the Throne and Liberty images, retrained the models and evaluated the results. The other two sets in the master’s are public, by other authors.',
       '両論文の著者。SRGameは、公開データセットAtronach Detector（eccLykta）の2,259枚と有志提供の182枚から構築し、縮小版を生成。修士研究ではThrone and Libertyの画像収集、モデルの再学習と評価を担当。修士研究の残り2つのデータセットは、他の著者が公開しているものです。',
     ],
     note: [
-      'O vídeo compara os quadros originais do TCC com as versões reduzidas em 2, 3 e 4 vezes. Não mostra a saída dos modelos.',
-      'The video compares original frames from the bachelor’s thesis with versions reduced 2, 3 and 4 times. It does not show model output.',
+      'O vídeo compara os quadros originais do TCC com as versões reduzidas a 1/2, 1/3 e 1/4. Não mostra a saída dos modelos.',
+      'The video compares original frames from the bachelor’s thesis with versions downscaled to 1/2, 1/3 and 1/4. It does not show model output.',
       '動画は、卒業論文の元フレームと1/2・1/3・1/4に縮小した画像の比較です。モデルの出力ではありません。',
     ],
     links: [
@@ -55,6 +57,7 @@ export const projects: Project[] = [
     year: '2025',
     tags: ['RAG', 'FAISS', 'Flask', 'OpenAI'],
     video: 'signa',
+    shape: '600/574',
     question: [
       'Como responder clientes de uma empresa de brindes só com o que está no site dela?',
       'How can a promotional gifts company answer customers using only its own website?',

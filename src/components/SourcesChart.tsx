@@ -7,13 +7,13 @@ export default function SourcesChart({ figure }: { figure: number }) {
   const { t, locale } = useLanguage()
   const max = Math.max(...imageSources.map(s => s.count))
   return (
-    <figure className="chart">
-      <figcaption>
+    <details className="chart">
+      <summary>
         <b>
           {t(ui.figure)} {figure}.
         </b>{' '}
         {t(research.chart1)}
-      </figcaption>
+      </summary>
       <table className="bars">
         <tbody>
           {imageSources.map(({ name: n, count: v }) => (
@@ -36,6 +36,6 @@ export default function SourcesChart({ figure }: { figure: number }) {
           </ExternalLink>
         ))}
       </p>
-    </figure>
+    </details>
   )
 }

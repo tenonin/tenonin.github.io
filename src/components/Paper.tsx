@@ -30,7 +30,15 @@ export default function Paper({ doc, children }: { doc: Doc; children?: ReactNod
         {doc.summary.map(s => (
           <div key={s.h[0]}>
             <dt>{t(s.h)}</dt>
-            <dd>{t(s.p)}</dd>
+            <dd>
+              {t(s.p)}
+              {s.more && (
+                <details>
+                  <summary>{t(r.moreMethod)}</summary>
+                  {t(s.more)}
+                </details>
+              )}
+            </dd>
           </div>
         ))}
       </dl>

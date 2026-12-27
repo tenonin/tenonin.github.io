@@ -12,6 +12,19 @@ export default function ProjectCard({ project: p }: { project: Project }) {
     [ui.method, p.method],
     [ui.mine, p.mine],
   ] as const
+  const list = (
+    <dl>
+      {rows.map(
+        ([h, text]) =>
+          text && (
+            <div key={h[0]}>
+              <dt>{t(h)}</dt>
+              <dd>{t(text)}</dd>
+            </div>
+          ),
+      )}
+    </dl>
+  )
   return (
     <article className="card" id={p.id} ref={root}>
       {p.video && (
@@ -23,6 +36,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           preload="none"
           poster={near ? `/media/${p.video}.webp` : undefined}
           aria-label={p.name}
+          style={{ aspectRatio: p.shape }}
         >
           <source src={`/media/${p.video}.mp4`} type="video/mp4" />
         </video>
@@ -36,20 +50,15 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             <li key={tag}>{tag}</li>
           ))}
         </ul>
-        <details>
-          <summary>{t(ui.details)}</summary>
-          <dl>
-            {rows.map(
-              ([h, text]) =>
-                text && (
-                  <div key={h[0]}>
-                    <dt>{t(h)}</dt>
-                    <dd>{t(text)}</dd>
-                  </div>
-                ),
-            )}
-          </dl>
-        </details>
+        {/* Sem vídeo, o cartão tem espaço para mostrar tudo. */}
+        {p.video ? (
+          <details>
+            <summary>{t(ui.details)}</summary>
+            {list}
+          </details>
+        ) : (
+          list
+        )}
         <p className="links">
           {p.links.map(l => (
             <ExternalLink key={l.url} href={l.url}>

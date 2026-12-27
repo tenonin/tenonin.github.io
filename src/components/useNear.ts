@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Fica verdadeiro quando o elemento chega perto da tela. Serve para adiar imagens pesadas. */
-export function useNear<T extends Element>() {
+/** Fica verdadeiro quando o elemento chega a essa distância da tela. */
+export function useNear<T extends Element>(rootMargin = '300px') {
   const ref = useRef<T>(null)
   const [near, setNear] = useState(false)
   useEffect(() => {
@@ -12,10 +12,10 @@ export function useNear<T extends Element>() {
           observer.disconnect()
         }
       },
-      { rootMargin: '300px' },
+      { rootMargin },
     )
     observer.observe(ref.current!)
     return () => observer.disconnect()
-  }, [])
+  }, [rootMargin])
   return [ref, near] as const
 }

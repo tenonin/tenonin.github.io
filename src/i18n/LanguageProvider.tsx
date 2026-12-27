@@ -37,6 +37,13 @@ export function LanguageProvider({
     history.replaceState(null, '', `/${lang}/${location.hash}`)
   }, [value])
 
+  // O botão Voltar pode levar a um endereço de outro idioma.
+  useEffect(() => {
+    const restore = () => setLang(pickLanguage(location.pathname, '', null, navigator.language))
+    addEventListener('popstate', restore)
+    return () => removeEventListener('popstate', restore)
+  }, [])
+
   return <Context value={value}>{children}</Context>
 }
 

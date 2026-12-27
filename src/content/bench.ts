@@ -26,8 +26,8 @@ export const bench = {
   drag: ['Arraste', 'Drag', 'ドラッグ'] as Text,
   size: ['Tamanho da área', 'Area size', '範囲の大きさ'] as Text,
   restoreHelp: [
-    'Arraste o quadrado amarelo ou toque na imagem. A área é reduzida 4 vezes e ampliada de volta, aqui no seu navegador.',
-    'Drag the yellow square or tap the image. The area is reduced 4 times and enlarged back, right here in your browser.',
+    'Arraste o quadrado amarelo ou toque na imagem. A área é reduzida a 1/4 do tamanho e ampliada de volta, aqui no seu navegador.',
+    'Drag the yellow square or tap the image. The area is downscaled to 1/4 and upscaled back, right here in your browser.',
     '黄色い枠をドラッグするか、画像をタップしてください。選んだ範囲を1/4に縮小し、ブラウザ上で元の大きさに拡大します。',
   ] as Text,
   original: ['Original', 'Original', '元画像'] as Text,
@@ -38,7 +38,7 @@ export const bench = {
     '黒は元画像と同じ、黄は255段階中64以上の誤差。',
   ] as Text,
   methods: {
-    nearest: ['Vizinho mais próximo', 'Nearest neighbour', '最近傍'],
+    nearest: ['Vizinho mais próximo', 'Nearest neighbor', '最近傍'],
     bilinear: ['Bilinear', 'Bilinear', 'バイリニア'],
     bicubic: ['Bicúbico', 'Bicubic', 'バイキュービック'],
     sharp: ['Bicúbico + nitidez', 'Bicubic + sharpening', 'バイキュービック＋鮮鋭化'],
@@ -46,7 +46,7 @@ export const bench = {
   psnr: ['PSNR nesta área', 'PSNR in this area', 'この範囲のPSNR'] as Text,
   restoreCaption: [
     'São métodos clássicos, sem rede neural: a linha de base que um modelo de super-resolução precisa vencer. PSNR mais alto significa mais próximo do original. A redução usa bicúbico sem filtro anti-aliasing, como no OpenCV, e por isso o bilinear às vezes pontua mais. Quadros do SRGame: o de Skyrim vem do Atronach Detector (eccLykta) e o de Dead Cells, de voluntários.',
-    'These are classic methods with no neural network: the baseline a super-resolution model has to beat. Higher PSNR means closer to the original. The reduction uses bicubic without an anti-aliasing filter, as OpenCV does, so bilinear sometimes scores higher. Frames from SRGame: Skyrim comes from Atronach Detector (eccLykta) and Dead Cells from volunteers.',
+    'These are classic methods with no neural network: the baseline a super-resolution model has to beat. Higher PSNR means closer to the original. Downscaling uses bicubic without an anti-aliasing filter, as OpenCV does, so bilinear sometimes scores higher. Frames from SRGame: Skyrim comes from Atronach Detector (eccLykta) and Dead Cells from volunteers.',
     'ニューラルネットワークを使わない古典的な手法で、超解像モデルが超えるべき基準です。PSNRが高いほど元画像に近くなります。縮小にはOpenCVと同じくアンチエイリアスなしのバイキュービックを使うため、バイリニアの値が上回ることもあります。画像はSRGameより。SkyrimはAtronach Detector（eccLykta）、Dead Cellsは有志の提供によるものです。',
   ] as Text,
   failed: [
@@ -96,14 +96,14 @@ export const outputs = {
   ],
   models: [
     { id: 'hat-antes', name: ['HAT, pré-treinado', 'HAT, pretrained', 'HAT（再学習前）'] as Text },
-    { id: 'hat-depois', name: ['HAT, re-treinado', 'HAT, retrained', 'HAT（再学習後）'] as Text },
+    { id: 'hat-depois', name: ['HAT, retreinado', 'HAT, retrained', 'HAT（再学習後）'] as Text },
     {
       id: 'esrgan-antes',
       name: ['Real-ESRGAN, pré-treinado', 'Real-ESRGAN, pretrained', 'Real-ESRGAN（再学習前）'] as Text,
     },
     {
       id: 'esrgan-depois',
-      name: ['Real-ESRGAN, re-treinado', 'Real-ESRGAN, retrained', 'Real-ESRGAN（再学習後）'] as Text,
+      name: ['Real-ESRGAN, retreinado', 'Real-ESRGAN, retrained', 'Real-ESRGAN（再学習後）'] as Text,
     },
   ],
 }
