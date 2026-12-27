@@ -4,8 +4,8 @@ import { useLanguage } from '../i18n/LanguageProvider'
 export default function About() {
   const { t } = useLanguage()
   return (
-    <section className="split about">
-      <h2>{t(ui.about)}</h2>
+    <section id="sobre">
+      <h2>{t(ui.nav.sobre)}</h2>
       <dl className="roles">
         {ui.roles.map(r => (
           <div key={r.h[0]}>

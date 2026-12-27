@@ -7,7 +7,7 @@ import { useLanguage } from '../i18n/LanguageProvider'
 export default function Projects() {
   const { t } = useLanguage()
   return (
-    <section id="proj" className="split">
+    <section id="proj">
       <h2>{t(ui.projTitle)}</h2>
       <div>
         <h3 className="minor">{t(ui.repos)}</h3>

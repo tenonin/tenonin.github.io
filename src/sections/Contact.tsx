@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageProvider'
 export default function Contact() {
   const { t } = useLanguage()
   return (
-    <section id="contato" className="split contact">
+    <section id="contato" className="contact">
       <h2>{t(ui.contact)}</h2>
       <div>
         <p className="intro">{t(ui.contactText)}</p>

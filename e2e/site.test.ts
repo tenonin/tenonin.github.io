@@ -71,6 +71,15 @@ it('avisa quando o quadro não carrega', async () => {
 })
 it('mostra experiência, pesquisa e projetos nesta ordem', async () => {
   const ids = await page.locator('main > section[id]').evaluateAll(list => list.map(s => s.id))
-  expect(ids).toEqual(['exp', 'tese', 'proj', 'contato'])
+  expect(ids).toEqual(['sobre', 'exp', 'tese', 'proj', 'contato'])
+})
+it('deixa o fundo mais nítido e marca o menu conforme a página desce', async () => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(url + 'en/')
+  expect(await page.getAttribute('.backdrop .on', 'src')).toContain('skyrim-32')
+  await page.locator('#proj').scrollIntoViewIfNeeded()
+  await page.locator('nav a', { hasText: 'Projects' }).click()
+  await expect.poll(() => page.getAttribute('.backdrop .on', 'src')).toContain('skyrim.webp')
+  expect(await page.textContent('nav [aria-current]')).toBe('Projects')
 })
 it('não gera erros no console', () => expect(errors).toEqual([]))

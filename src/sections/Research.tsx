@@ -12,7 +12,7 @@ export default function Research() {
   const { t } = useLanguage()
   const [dissertation, thesis] = docs
   return (
-    <section id="tese" className="split">
+    <section id="tese">
       <h2>{t(ui.nav.tese)}</h2>
       <Bench />
       <div>

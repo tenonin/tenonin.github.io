@@ -6,10 +6,9 @@ import About from './sections/About'
 import Background from './sections/Background'
 import Contact from './sections/Contact'
 import Experience from './sections/Experience'
-import Header from './sections/Header'
-import Hero from './sections/Hero'
 import Projects from './sections/Projects'
 import Research from './sections/Research'
+import Sidebar from './sections/Sidebar'
 
 function Page() {
   const { t } = useLanguage()
@@ -23,16 +22,17 @@ function Page() {
       <a className="skip" href="#main">
         {t(ui.skip)}
       </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <About />
-        <Experience />
-        <Research />
-        <Projects />
-        <Background />
-        <Contact />
-      </main>
+      <div className="page">
+        <Sidebar />
+        <main id="main">
+          <About />
+          <Experience />
+          <Research />
+          <Projects />
+          <Background />
+          <Contact />
+        </main>
+      </div>
     </>
   )
 }

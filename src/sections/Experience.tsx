@@ -16,17 +16,15 @@ export default function Experience() {
     </ul>
   )
   return (
-    <section id="exp" className="split">
+    <section id="exp">
       <h2>{t(ui.expTitle)}</h2>
       <div>
         {jobs.map((j, k) => (
           <article className="job" key={k}>
-            <div className="job-head">
-              <h3>{j.org}</h3>
-              <p className={j.now ? 'when now' : 'when'}>{t(j.when)}</p>
-            </div>
+            <p className="when">{t(j.when)}</p>
             <div>
-              <p className="job-role">{t(j.role)}</p>
+              <h3>{t(j.role)}</h3>
+              <p className="org">{j.org}</p>
               {list(j.items.slice(0, SHOWN))}
               {j.items.length > SHOWN && (
                 <details>
