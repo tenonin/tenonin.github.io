@@ -37,9 +37,9 @@ export const ui = {
     },
   ] as { h: Text; p: Text }[],
   backdrop: [
-    'O fundo é um quadro de Skyrim a 1/32 da resolução. Ele fica nítido conforme você desce a página.',
-    'The background is a Skyrim frame at 1/32 of its resolution. It gets sharper as you scroll down.',
-    '背景は解像度1/32のSkyrimのフレームです。ページを下へ進むほど鮮明になります。',
+    'O fundo é um quadro de Skyrim. Ele começa a 1/32 da resolução e fica nítido conforme você desce a página.',
+    'The background is a Skyrim frame. It starts at 1/32 of its resolution and gets sharper as you scroll down.',
+    '背景はSkyrimのフレームです。解像度1/32から始まり、ページを下へ進むほど鮮明になります。',
   ] as Text,
   details: ['Como foi feito', 'How it was made', '開発の詳細'] as Text,
   site: 'Lucas Andrade Tenório',
