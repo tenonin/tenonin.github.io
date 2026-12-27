@@ -10,7 +10,7 @@ As dependências apontam sempre para baixo: seções usam componentes, e ambos l
 | ----------------- | -------------------------------------------------------------------------------------- |
 | `src/sections/`   | Partes da página, na ordem em que aparecem                                             |
 | `src/components/` | Peças reutilizáveis: bancada de visão, visualizador de saídas, gráficos, leitor de PDF |
-| `src/vision/`     | Algoritmos de imagem: redimensionamento, PSNR, busca por modelo                        |
+| `src/vision/`     | Algoritmos de imagem: redimensionamento e PSNR                                         |
 | `src/content/`    | Textos e dados, sem código de interface                                                |
 | `src/i18n/`       | Escolha do idioma, tradução e contexto do React                                        |
 | `tests/`          | Testes dos algoritmos (comparados com o OpenCV), do conteúdo e do idioma               |

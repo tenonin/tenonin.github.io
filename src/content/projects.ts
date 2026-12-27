@@ -16,37 +16,6 @@ export type Project = {
 }
 export const projects: Project[] = [
   {
-    id: 'rastreia',
-    name: 'Rastreia PET',
-    year: '2023 – 2024',
-    tags: ['PyTorch', 'CNN', 'OpenCV'],
-    question: [
-      'Como localizar um animal perdido a partir de uma foto?',
-      'How do you find a lost animal from a photo?',
-      '写真から迷子のペットを見つけるには？',
-    ],
-    context: [
-      'Ferramenta da Prefeitura do Recife para cadastrar cães e gatos e localizar animais perdidos, dentro do Conecta Recife. Foi lançada em dezembro de 2024.',
-      'A City of Recife tool, inside the Conecta Recife app, to register cats and dogs and find lost animals. It launched in December 2024.',
-      'レシフェ市のアプリ「Conecta Recife」内で、犬や猫を登録し、迷子のペットを探すためのツール。2024年12月に公開されました。',
-    ],
-    mine: [
-      'Na Pitang, trabalhei nos modelos que classificam os animais por foto e na extração da cor predominante.',
-      'At Pitang, I worked on the models that classify animals from photos and on predominant color extraction.',
-      'Pitang在籍時に、写真から動物を分類するモデルと主要な毛色の抽出を担当。',
-    ],
-    links: [
-      {
-        t: ui.press,
-        url: 'https://www.folhape.com.br/colunistas/folha-pet/rastreia-pet-recife-lanca-ferramenta-para-localizar-animais-perdidos-e-criar-censo-inedito/48182/',
-      },
-      {
-        t: ['Classificador de raças (código)', 'Breed classifier (code)', '犬種・猫種分類器（コード）'],
-        url: 'https://github.com/tenonin/cat-dog-breed-classifier',
-      },
-    ],
-  },
-  {
     id: 'sr',
     name: 'SRGame',
     year: '2022 – 2025',
@@ -104,6 +73,37 @@ export const projects: Project[] = [
     links: [{ t: ui.code, url: 'https://github.com/tenonin/signa_chatbot' }],
   },
   {
+    id: 'rastreia',
+    name: 'Rastreia PET',
+    year: '2023 – 2024',
+    tags: ['PyTorch', 'CNN', 'OpenCV'],
+    question: [
+      'Como localizar um animal perdido a partir de uma foto?',
+      'How do you find a lost animal from a photo?',
+      '写真から迷子のペットを見つけるには？',
+    ],
+    context: [
+      'Ferramenta da Prefeitura do Recife para cadastrar cães e gatos e localizar animais perdidos, dentro do Conecta Recife. Foi lançada em dezembro de 2024.',
+      'A City of Recife tool, inside the Conecta Recife app, to register cats and dogs and find lost animals. It launched in December 2024.',
+      'レシフェ市のアプリ「Conecta Recife」内で、犬や猫を登録し、迷子のペットを探すためのツール。2024年12月に公開されました。',
+    ],
+    mine: [
+      'Na Pitang, trabalhei nos modelos que classificam os animais por foto e na extração da cor predominante.',
+      'At Pitang, I worked on the models that classify animals from photos and on predominant color extraction.',
+      'Pitang在籍時に、写真から動物を分類するモデルと主要な毛色の抽出を担当。',
+    ],
+    links: [
+      {
+        t: ui.press,
+        url: 'https://www.folhape.com.br/colunistas/folha-pet/rastreia-pet-recife-lanca-ferramenta-para-localizar-animais-perdidos-e-criar-censo-inedito/48182/',
+      },
+      {
+        t: ['Classificador de raças (código)', 'Breed classifier (code)', '犬種・猫種分類器（コード）'],
+        url: 'https://github.com/tenonin/cat-dog-breed-classifier',
+      },
+    ],
+  },
+  {
     id: 'site',
     name: 'tenonin.github.io',
     year: '2026',
@@ -114,9 +114,9 @@ export const projects: Project[] = [
       'サーバーなしで、コンピュータビジョンの研究を実際に動かして見せるには？',
     ],
     method: [
-      'Os algoritmos da bancada foram escritos em TypeScript e são testados contra o OpenCV. A busca roda em um Web Worker. Cada envio passa por auditoria, testes e build antes de ir ao ar, e uma política de segurança bloqueia scripts de fora.',
-      'The bench algorithms are written in TypeScript and tested against OpenCV. The search runs in a Web Worker. Every push goes through an audit, tests and a build before release, and a security policy blocks outside scripts.',
-      '実験台のアルゴリズムはTypeScriptで実装し、OpenCVの結果と照合してテスト。探索はWeb Workerで実行します。更新のたびに監査・テスト・ビルドを経て公開し、セキュリティポリシーで外部スクリプトを遮断しています。',
+      'Os algoritmos da bancada foram escritos em TypeScript e são testados contra o OpenCV. Cada envio passa por auditoria, testes e build antes de ir ao ar, e uma política de segurança bloqueia scripts de fora.',
+      'The bench algorithms are written in TypeScript and tested against OpenCV. Every push goes through an audit, tests and a build before release, and a security policy blocks outside scripts.',
+      '実験台のアルゴリズムはTypeScriptで実装し、OpenCVの結果と照合してテスト。更新のたびに監査・テスト・ビルドを経て公開し、セキュリティポリシーで外部スクリプトを遮断しています。',
     ],
     mine: [
       'Concepção, conteúdo e decisões do projeto. O código foi escrito com assistência de IA (Claude).',

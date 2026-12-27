@@ -2,9 +2,9 @@ import type { Text } from '../i18n/languages'
 
 export const ui = {
   nav: {
+    exp: ['Experiência', 'Experience', '職歴'],
     tese: ['Pesquisa', 'Research', '研究'],
     proj: ['Projetos', 'Projects', 'プロジェクト'],
-    exp: ['Experiência', 'Experience', '職歴'],
     contato: ['Contato', 'Contact', '連絡先'],
   } as Record<string, Text>,
   role: [
@@ -35,6 +35,13 @@ export const ui = {
       ],
     },
   ] as { h: Text; p: Text }[],
+  about: ['Sobre', 'About', '自己紹介'] as Text,
+  heroCaption: [
+    'O mesmo quadro de Skyrim, de 1/32 da resolução até o original.',
+    'The same Skyrim frame, from 1/32 of the resolution to the original.',
+    '同じSkyrimのフレーム。解像度1/32から元画像まで。',
+  ] as Text,
+  details: ['Como foi feito', 'How it was made', '開発の詳細'] as Text,
   site: 'Lucas Andrade Tenório',
   more: ['Mais atividades', 'More', 'その他の業務'] as Text,
   thesis: ['Dissertação', 'Dissertation', '修士論文'] as Text,

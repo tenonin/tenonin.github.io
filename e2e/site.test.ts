@@ -29,6 +29,7 @@ it('move a área da bancada com o mouse e recalcula o PSNR', async () => {
   await page.goto(url + 'en/')
   const score = page.locator('.methods b').first()
   await expect.poll(() => score.textContent()).toContain('dB')
+  await page.locator('.bench').scrollIntoViewIfNeeded()
   const before = await score.textContent(),
     box = (await page.locator('.bench .selection').boundingBox())!
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
@@ -36,10 +37,6 @@ it('move a área da bancada com o mouse e recalcula o PSNR', async () => {
   await page.mouse.move(box.x - 150, box.y + 60, { steps: 5 })
   await page.mouse.up()
   await expect.poll(() => score.textContent()).not.toBe(before)
-})
-it('acha as teclas repetidas no modo Detectar', async () => {
-  await page.getByRole('button', { name: 'Detect', exact: true }).click()
-  await expect.poll(() => page.locator('.results strong').textContent(), { timeout: 10_000 }).toBe('Regions found: 3')
 })
 it('abre o resumo em inglês da dissertação', async () => {
   await page.getByRole('button', { name: 'Read the English abstract' }).first().click()
@@ -64,15 +61,16 @@ it('mostra o conteúdo sem JavaScript', async () => {
   expect(await plain.locator('h1').textContent()).toBe('Lucas Andrade Tenório')
   await context.close()
 })
-it.each([
-  ['o quadro', '**/dead-cells.webp'],
-  ['o script de busca', '**/search.worker-*.js'],
-])('avisa quando %s não carrega', async (_, file) => {
+it('avisa quando o quadro não carrega', async () => {
   const broken = await browser.newPage()
-  await broken.route(file, route => route.abort())
+  await broken.route('**/dead-cells.webp', route => route.abort())
   await broken.goto(url + 'en/')
-  await broken.getByRole('button', { name: 'Detect', exact: true }).click()
-  await expect.poll(() => broken.locator('.results').textContent(), { timeout: 5_000 }).toContain('could not run')
+  await broken.getByRole('button', { name: 'Dead Cells' }).click()
+  await expect.poll(() => broken.locator('.bench .help').textContent(), { timeout: 5_000 }).toContain('could not run')
   await broken.close()
+})
+it('mostra experiência, pesquisa e projetos nesta ordem', async () => {
+  const ids = await page.locator('main > section[id]').evaluateAll(list => list.map(s => s.id))
+  expect(ids).toEqual(['exp', 'tese', 'proj', 'contato'])
 })
 it('não gera erros no console', () => expect(errors).toEqual([]))

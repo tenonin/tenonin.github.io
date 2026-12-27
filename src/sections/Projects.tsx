@@ -1,5 +1,5 @@
 import ExternalLink from '../components/ExternalLink'
-import ProjectEntry from '../components/ProjectEntry'
+import ProjectCard from '../components/ProjectCard'
 import { others, projects } from '../content/projects'
 import { ui } from '../content/ui'
 import { useLanguage } from '../i18n/LanguageProvider'
@@ -19,8 +19,10 @@ export default function Projects() {
             </li>
           ))}
         </ul>
+      </div>
+      <div className="cards">
         {projects.map(p => (
-          <ProjectEntry key={p.id} project={p} />
+          <ProjectCard key={p.id} project={p} />
         ))}
       </div>
     </section>

@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 
-export default function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+type Props = { href: string; className?: string; children: ReactNode }
+
+export default function ExternalLink({ href, className, children }: Props) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   )

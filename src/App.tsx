@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { ui } from './content/ui'
 import { LanguageProvider, useLanguage } from './i18n/LanguageProvider'
 import type { Lang } from './i18n/languages'
+import About from './sections/About'
 import Background from './sections/Background'
 import Contact from './sections/Contact'
 import Experience from './sections/Experience'
@@ -25,9 +26,10 @@ function Page() {
       <Header />
       <main id="main">
         <Hero />
+        <About />
+        <Experience />
         <Research />
         <Projects />
-        <Experience />
         <Background />
         <Contact />
       </main>

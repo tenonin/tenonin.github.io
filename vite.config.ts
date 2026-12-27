@@ -59,7 +59,7 @@ const preloadFont: Plugin = {
     order: 'post',
     handler: (_, { bundle }) =>
       Object.keys(bundle ?? {})
-        .filter(f => /archivo-latin-wdth.*\.woff2$/.test(f))
+        .filter(f => /(archivo|source-serif-4)-latin-wght.*\.woff2$/.test(f))
         .map(f => ({
           tag: 'link',
           attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' },

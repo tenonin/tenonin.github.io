@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/archivo/wght.css'
+import '@fontsource-variable/source-serif-4/wght.css'
 import './styles/site.css'
 import App from './App'
 

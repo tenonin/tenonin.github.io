@@ -1,3 +1,4 @@
+import Bench from '../components/bench/Bench'
 import OutputViewer from '../components/OutputViewer'
 import Paper from '../components/Paper'
 import PsnrChart from '../components/PsnrChart'
@@ -13,6 +14,7 @@ export default function Research() {
   return (
     <section id="tese" className="split">
       <h2>{t(ui.nav.tese)}</h2>
+      <Bench />
       <div>
         <Paper doc={dissertation}>
           <OutputViewer />
