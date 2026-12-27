@@ -9,16 +9,16 @@ export const ui = {
     competencias: ['Competências', 'Skills', 'スキル'],
   } as Record<string, Text>,
   role: [
-    'Pesquisador em visão computacional e engenheiro de software',
-    'Computer vision researcher and software engineer',
-    'コンピュータビジョン研究者・ソフトウェアエンジニア',
+    'Pesquisador em visão computacional e engenheiro de pesquisa e desenvolvimento',
+    'Computer vision researcher and R&D engineer',
+    'コンピュータビジョン研究者・研究開発エンジニア',
   ] as Text,
   photo: ['Foto de Lucas Andrade Tenório', 'Photo of Lucas Andrade Tenório', 'Lucas Andrade Tenórioの写真'] as Text,
   cv: ['Currículo em inglês (PDF)', 'CV (PDF)', '英文履歴書（PDF）'] as Text,
   description: [
-    'Lucas Andrade Tenório, pesquisador em visão computacional e engenheiro de software: pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.',
-    'Lucas Andrade Tenório, computer vision researcher and software engineer: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.',
-    'コンピュータビジョン研究者・ソフトウェアエンジニア、Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。',
+    'Lucas Andrade Tenório, pesquisador em visão computacional e engenheiro de pesquisa e desenvolvimento (P&D): pesquisa em super-resolução para jogos, com experimentos de visão computacional que rodam no navegador, projetos e experiência.',
+    'Lucas Andrade Tenório, computer vision researcher and research and development (R&D) engineer: research on super-resolution for games, with computer vision experiments that run in the browser, projects and experience.',
+    'コンピュータビジョン研究者・研究開発（R&D）エンジニア、Lucas Andrade Tenórioのポートフォリオ。ゲーム向け超解像の研究、ブラウザで動くコンピュータビジョンの実験、プロジェクトと経歴を紹介。',
   ] as Text,
   roles: [
     {
@@ -30,7 +30,7 @@ export const ui = {
       ],
     },
     {
-      h: ['Engenharia de software', 'Software engineering', 'ソフトウェアエンジニアリング'],
+      h: ['Pesquisa e desenvolvimento (P&D)', 'Research and development (R&D)', '研究開発（R&D）'],
       p: [
         'Levo modelos à produção, da API à implantação. Reduzi em 76% o tempo do aumento de dados de um OCR, com a mesma qualidade.',
         'I take models to production, from API to deployment. I cut the data augmentation time of an OCR pipeline by 76% at the same quality.',
